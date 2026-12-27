@@ -1,3 +1,17 @@
+## 2026-12-27 — Link Response Headers 라이브 검증 및 close (#7 · plans #330)
+
+- **요청**: `req-20261227-165942-d87054` — RFC 8288 Link 헤더 라이브 실측 후 이미 반영돼 있으면 코드 수정·재배포 없이 검증 표 코멘트 후 close.
+- **실측**: `curl -sSI https://e-flow.co.kr/`에서 `link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="service-desc", </llms.txt>; rel="service-doc", </about/>; rel="describedby"` 확인. 참조 리소스 3종(`/.well-known/api-catalog` 200 `application/linkset+json`, `/llms.txt` 200 `text/plain`, `/about/` 200) 전부 실존.
+- **소스·빌드**: `static/_headers`·`static/llms.txt`·`static/.well-known/api-catalog` 유지, `hugo --minify` EXIT 0 및 `public/` 산출물 3종 포함 확인. **코드 수정·재배포 없음** (라이브 정상 반영).
+- **조치**: flow-brand #7 및 plans #330에 검증 표 코멘트 후 close.
+
+## 2026-12-27 — robots.txt AI 크롤러 규칙 라이브 재검증 및 #5 close (plans #329)
+
+- **요청**: 이메일 접수 `req-20261227-165929-49c18b` — #5 라이브 실측 검증 후 close, 연계 버그 plans #329(이전 세션 empty_output) 정리.
+- **실측**: `curl -sS https://e-flow.co.kr/robots.txt` HTTP 200 — AI 검색봇 6(OAI-SearchBot·Claude-SearchBot·PerplexityBot·Amzn-SearchBot·DuckAssistBot·Meta-WebIndexer)·학습봇 7(GPTBot·ClaudeBot·Google-Extended·Applebot-Extended·CCBot·Bytespider·Amazonbot)·사용자트리거 6(ChatGPT-User·Claude-User·Perplexity-User·Amzn-User·Meta-ExternalFetcher·MistralAI-User) 전부 `Allow: /` 명시, `Sitemap: https://e-flow.co.kr/sitemap.xml` 유지(`GET /sitemap.xml` 200).
+- **완료 조건**: `layouts/robots.txt` 19종 규칙·Sitemap 유지 확인 · `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(경고 0) · isitagentready `POST /api/scan` → `checks.botAccessControl.robotsTxtAiRules.status = pass`(19 bots explicit) + `contentSignals: pass` · 소스·라이브 일치로 **코드 수정·재배포 없음**.
+- **이슈**: flow-tcg/flow-brand#5 close · text-consulting-group/plans#329 close.
+
 ## 2026-12-24 — 푸터 메뉴 CLIENTS & PRODUCTS 전체 삭제 (#13)
 
 - **요청**: 소유자 지시로 푸터의 `CLIENTS & PRODUCTS` 메뉴 블록 전체 삭제.
