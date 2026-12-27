@@ -39,7 +39,9 @@
 
 ## 2026-12-22 — Markdown for Agents 앱 레벨 구현 (#8)
 
-- 존 기능(Pro+ 유료) 대신 앱 레벨로 콘텐츠 협상 구현(tcg 실증 방식 적용): Hugo MARKDOWN 출력 포맷으로 전 페이지 index.md 생성(7개) + `static/_worker.js`(Pages Advanced Mode)가 `Accept: text/markdown` 요청에 `text/markdown; charset=utf-8` + `Vary: Accept` 반환, HTML 기본 유지.
+- 존 기능(Pro+ 유료) 대신 앱 레벨로 콘텐츠 협상 구현(tcg 실증 방식 적용): Hugo MARKDOWN 출력 포맷으로 전 페이지 index.md 생성(6개) + `static/_worker.js`(Pages Advanced Mode)가 `Accept: text/markdown` 요청에 `text/markdown; charset=utf-8` + `Vary: Accept` 반환, HTML 기본 유지.
+- **구성**: `config/_default/config.yml`(`outputFormats.MARKDOWN` + `outputs` home/page/section) · `layouts/_default/{index,list,single}.md` · `static/_worker.js`.
+- **검증 (2026-12-27)**: `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(경고 0) · `public/**/index.md` 6개(/, /about/, /android/, /clients/, /services-dashboard/, /system-structure/) · 라이브 일반 요청 200 `text/html` + `Vary: Accept` · `Accept: text/markdown` 200 `text/markdown; charset=utf-8` + `Vary: Accept`(홈·서브페이지 실측) · isitagentready 스캔 `markdownNegotiation: pass`(level 5 Agent-Native).
 
 ## 2026-12-22 — Link Response Headers 추가 (#7)
 
