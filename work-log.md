@@ -1,3 +1,13 @@
+## 2026-12-29 — [다국어 1/3] 영어(en) 언어 설정 추가 (#14)
+
+- **요청**: 이메일 접수 `req-20261229-165441-aee3b9` — flow-brand에 국문+영문 2개 언어 기반 구축 (본문 번역은 #15·#16에서 처리).
+- **설정**: `config/_default/config.yml`에 `en` 언어 추가(locale `en-US`, weight 2, `/en/` 경로). baseURL `https://e-flow.co.kr` 유지·`defaultContentLanguageInSubdir: false`(ko=루트, en=`/en/`)로 GSC sitemap 규칙 준수. 언어 설정 키는 `label`·`locale`만 사용 — Hugo 0.158+에서 `languageCode`/`languageName`은 deprecated라 `--panicOnWarning` 빌드가 실패함. en 전용 `params`(영문 title·description·keywords·author)와 `menus.main`(영문 라벨)로 메뉴·params 언어별 분리.
+- **i18n**: `i18n/ko.yaml`·`i18n/en.yaml` 신규 생성(각 40개 키) — 헤더·푸터·전환기 등 레이아웃 하드코딩 문구를 키로 분리하는 기반. `layouts/_default/baseof.html`에서 `T`로 채용(홈 제목 `home_title`, 404 `not_found_title` 포함).
+- **언어 전환기**: 헤더에 `.lang-switch` 추가 — 현재 페이지의 번역본(`AllTranslations`)으로 이동하고, 번역본이 없으면 해당 언어 홈으로 폴백. 내부 링크는 신규 `layouts/partials/page-url.html`로 현재 언어 페이지 → 없으면 ko URL 폴백(#15·#16 번역본이 생기면 자동 전환).
+- **SEO**: `<html lang>`·`og:locale`·JSON-LD `inLanguage`를 언어별 출력, 전 페이지에 `<link rel="alternate" hreflang>`(ko-KR/en-US, 홈에 x-default) 추가. `google-site-verification` 메타는 그대로 유지. 멀티랭귀지 기본에 따라 루트 `sitemap.xml`은 sitemap index(`/ko/sitemap.xml` 6 URL + `/en/sitemap.xml`에 `/en/` URL·hreflang)로 구성.
+- **검증**: `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(경고 0, KO 16·EN 4 페이지) · 로컬 서빙 실측 `/`·`/en/`·`/about/` 등 12경로 전부 HTTP 200 · `/en/` `<html lang=en>`·영문 헤더/푸터·전환기(`한국어→/`) 확인 · ko 페이지 국문 그대로(Regression 없음) · GSC 메타 9개 HTML 전부 유지.
+
+
 ## 2026-12-27 — Link Response Headers 라이브 검증 및 close (#7 · plans #330)
 
 - **요청**: `req-20261227-165942-d87054` — RFC 8288 Link 헤더 라이브 실측 후 이미 반영돼 있으면 코드 수정·재배포 없이 검증 표 코멘트 후 close.

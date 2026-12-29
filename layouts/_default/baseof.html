@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="{{ .Site.Language.Lang }}">
   <head>
     <meta charset="utf-8">
     <meta name="google-site-verification" content="jGcdOT07rvhqsi_WGBcM4TapGl2LkPWbNBA3lQEfqtE" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     {{- $siteBase := strings.TrimRight "/" .Site.BaseURL -}}
     {{- $siteTitle := .Site.Title -}}
-    {{- $homeTitle := "(주)플로우 | 열수송관 누수 감시장치·열배관 누수감시 시스템 (SPM GIS·SLU·TP GUARD)" -}}
-    {{- $pageTitle := cond .IsHome $homeTitle (printf "%s | %s" (.Title | default "페이지를 찾을 수 없습니다") .Site.Params.author) -}}
+    {{- $homeTitle := T "home_title" -}}
+    {{- $pageTitle := cond .IsHome $homeTitle (printf "%s | %s" (.Title | default (T "not_found_title")) .Site.Params.author) -}}
     {{- $pageDesc := .Description | default (cond (not (eq .Summary "")) (.Summary | plainify | truncate 160) .Site.Params.description) -}}
     {{- $pageKeywords := .Keywords | default .Site.Params.keywords -}}
     {{- $canonicalURL := .Permalink | default (printf "%s/404.html" $siteBase) -}}
@@ -17,6 +17,13 @@
     <meta name="description" content="{{ $pageDesc }}" />
     <meta name="keywords" content="{{ delimit $pageKeywords ", " }}" />
     <link rel="canonical" href="{{ $canonicalURL }}" />
+    {{- /* hreflang: 현재 페이지의 모든 언어 버전 (번역본이 없으면 자기 자신, 홈은 양쪽 상호 연결) */}}
+    {{- range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Locale | default .Lang }}" href="{{ .Permalink }}" />
+    {{- end }}
+    {{- if .IsHome }}
+    <link rel="alternate" hreflang="x-default" href="{{ "/" | absURL }}" />
+    {{- end }}
     {{- if ne .Kind "404" -}}
     <link rel="alternate" type="text/markdown" href="{{ if .IsHome }}/index.md{{ else }}{{ .RelPermalink }}index.md{{ end }}" title="{{ .Title }} (Markdown)" />
     {{- end -}}
@@ -24,7 +31,7 @@
     <meta name="theme-color" content="#ffffff" />
 
     <!-- Open Graph -->
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale" content="{{ strings.Replace (.Site.Language.Locale | default "ko_KR") "-" "_" }}" />
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
     <meta property="og:site_name" content="{{ .Site.Params.author }}" />
     <meta property="og:title" content="{{ $pageTitle }}" />
@@ -148,6 +155,7 @@
       )
       "sameAs" (slice "https://github.com/flow-tcg/flow-brand")
     -}}
+    {{- $inLang := .Site.Language.Locale | default .Site.Language.Lang -}}
     {{- $website := dict
       "@type" "WebSite"
       "@id" (printf "%s/#website" $siteBase)
@@ -155,7 +163,7 @@
       "name" "(주)플로우"
       "alternateName" "Flow Co., Ltd."
       "description" .Site.Params.description
-      "inLanguage" "ko-KR"
+      "inLanguage" $inLang
       "publisher" (dict "@id" (printf "%s/#organization" $siteBase))
     -}}
     {{- $pageType := "WebPage" -}}
@@ -167,7 +175,7 @@
       "url" $canonicalURL
       "name" $pageTitle
       "description" $pageDesc
-      "inLanguage" "ko-KR"
+      "inLanguage" $inLang
       "isPartOf" (dict "@id" (printf "%s/#website" $siteBase))
       "about" (dict "@id" (printf "%s/#organization" $siteBase))
       "keywords" (delimit $pageKeywords ", ")
@@ -340,6 +348,28 @@
       }
       .header-cta:hover { background: var(--ink-secondary); color: var(--surface) !important; transform: translateY(-1px); }
       .header-cta span { margin-left: 0.3rem; }
+
+      /* ---------- Language switcher ---------- */
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.15rem;
+        margin-left: 0.5rem;
+        flex-shrink: 0;
+      }
+      .lang-switch a {
+        border: 0;
+        color: var(--subtle);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 0.42rem 0.6rem;
+        border-radius: 999px;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+      .lang-switch a:hover { background: var(--surface-pri-soft); color: var(--ink); }
+      .lang-switch a[aria-current="true"] { background: var(--ink); color: var(--surface); }
 
       /* ---------- Typography ---------- */
       main { max-width: var(--container); margin: 0 auto; }
@@ -665,7 +695,8 @@
         .site-header-top span:last-child { display: none; }
         .site-nav { gap: 0.5rem; min-height: 0; padding: 0.75rem 0 0; }
         .brand-logo { height: 22px; }
-        .header-cta { margin-left: auto; padding: 0.5rem 0.95rem; font-size: 0.78rem; }
+        .lang-switch { margin-left: auto; }
+        .header-cta { margin-left: 0.35rem; padding: 0.5rem 0.95rem; font-size: 0.78rem; }
         .site-nav-links {
           order: 3;
           width: 100%;
@@ -705,55 +736,66 @@
   <body>
     <header class="site-header">
       <div class="site-header-top">
-        <span>FLOW / DISTRICT HEATING LEAK MONITORING</span>
-        <span>열수송관·열배관 누수 감시장치 전문 기업</span>
+        <span>{{ T "header_kicker" }}</span>
+        <span>{{ T "header_tagline" }}</span>
       </div>
-      <nav class="site-nav" aria-label="주요 메뉴">
-        <a class="brand-mark" href="/" aria-label="(주)플로우 홈">
-          <img src="/images/flow-logo.png" alt="(주)플로우 — 열수송관 누수 감시장치·열배관 누수감시 시스템" class="brand-logo" width="633" height="183">
+      <nav class="site-nav" aria-label="{{ T "nav_aria" }}">
+        <a class="brand-mark" href="{{ "/" | relLangURL }}" aria-label="{{ T "brand_home_label" }}">
+          <img src="/images/flow-logo.png" alt="{{ T "logo_alt" }}" class="brand-logo" width="633" height="183">
         </a>
         <div class="site-nav-links">
-          <a href="/">홈</a>
-          <a href="/about/">소개</a>
-          <a href="/clients/">고객사</a>
-          <a href="/android/">어플리케이션</a>
+          <a href="{{ partial "page-url.html" (dict "path" "/" "ctx" .) }}">{{ T "nav_home" }}</a>
+          <a href="{{ partial "page-url.html" (dict "path" "/about" "ctx" .) }}">{{ T "nav_about" }}</a>
+          <a href="{{ partial "page-url.html" (dict "path" "/clients" "ctx" .) }}">{{ T "nav_clients" }}</a>
+          <a href="{{ partial "page-url.html" (dict "path" "/android" "ctx" .) }}">{{ T "nav_android" }}</a>
         </div>
-        <a class="header-cta" href="/about/">플로우 알아보기 <span>↗</span></a>
+        {{- /* 언어 전환기: 현재 페이지의 번역본으로 이동, 번역본 없으면 해당 언어 홈으로 폴백 (#14) */}}
+        <span class="lang-switch" aria-label="{{ T "lang_switch_aria" }}">
+          {{- $switchPage := . -}}
+          {{- range hugo.Sites }}
+          {{- $lang := .Language.Lang }}
+          {{- $href := "" }}
+          {{- range $switchPage.AllTranslations }}{{ if eq .Lang $lang }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+          {{- if not $href }}{{ $href = .Home.RelPermalink }}{{ end }}
+          <a href="{{ $href }}" hreflang="{{ $lang }}"{{ if eq $lang $switchPage.Site.Language.Lang }} aria-current="true"{{ end }}>{{ if eq $lang "ko" }}{{ T "lang_label_ko" }}{{ else }}{{ T "lang_label_en" }}{{ end }}</a>
+          {{- end }}
+        </span>
+        <a class="header-cta" href="{{ partial "page-url.html" (dict "path" "/about" "ctx" .) }}">{{ T "header_cta" }} <span>↗</span></a>
       </nav>
     </header>
     <main>{{ block "main" . }}{{ end }}</main>
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div class="footer-brand">
-          <a class="brand-mark" href="/" aria-label="(주)플로우 홈">
-            <img src="/images/flow-logo-white.png" alt="(주)플로우 Flow Co., Ltd." class="brand-logo" width="633" height="183">
+          <a class="brand-mark" href="{{ "/" | relLangURL }}" aria-label="{{ T "brand_home_label" }}">
+            <img src="/images/flow-logo-white.png" alt="{{ T "footer_logo_alt" }}" class="brand-logo" width="633" height="183">
           </a>
-          <p class="footer-prompt">좋은 기술은<br><em>흐름을 바꿉니다.</em></p>
-          <p>(주)플로우(Flow Co., Ltd.)는 열수송관·열배관 누수 감시장치와 지역난방 누수감시 시스템을 원스톱으로 제공합니다.</p>
+          <p class="footer-prompt">{{ T "footer_prompt" }}<br><em>{{ T "footer_prompt_em" }}</em></p>
+          <p>{{ T "footer_desc" }}</p>
         </div>
         <div class="footer-grid">
           <div>
-            <strong>EXPLORE</strong>
-            <a href="/about/">(주)플로우 소개·기술 사양</a>
-            <a href="/clients/">주요 고객사·공식 홈페이지</a>
-            <a href="/#why-flow">경쟁사 대비 기술 장점</a>
-            <a href="/#machine">운영 시스템</a>
-            <a href="/system-structure/">EFLOW 시스템 구조</a>
-            <a href="/android/">Android 앱(SmartTP)</a>
+            <strong>{{ T "footer_explore" }}</strong>
+            <a href="{{ partial "page-url.html" (dict "path" "/about" "ctx" .) }}">{{ T "footer_link_about" }}</a>
+            <a href="{{ partial "page-url.html" (dict "path" "/clients" "ctx" .) }}">{{ T "footer_link_clients" }}</a>
+            <a href="{{ partial "page-url.html" (dict "path" "/" "ctx" .) }}#why-flow">{{ T "footer_link_why" }}</a>
+            <a href="{{ partial "page-url.html" (dict "path" "/" "ctx" .) }}#machine">{{ T "footer_link_machine" }}</a>
+            <a href="{{ partial "page-url.html" (dict "path" "/system-structure" "ctx" .) }}">{{ T "footer_link_system" }}</a>
+            <a href="{{ partial "page-url.html" (dict "path" "/android" "ctx" .) }}">{{ T "footer_link_android" }}</a>
           </div>
           <div>
-            <strong>CONTACT &amp; LINKS</strong>
+            <strong>{{ T "footer_contact" }}</strong>
             <a href="mailto:flow001@e-flow.co.kr">flow001@e-flow.co.kr</a>
             <a href="tel:03180685055">031-8068-5055</a>
-            <a href="/services-dashboard/">서비스 현황</a>
-            <a href="/llms.txt">llms.txt (AI 안내)</a>
+            <a href="{{ partial "page-url.html" (dict "path" "/services-dashboard" "ctx" .) }}">{{ T "footer_link_services" }}</a>
+            <a href="{{ "llms.txt" | relURL }}">{{ T "footer_link_llms" }}</a>
             <a href="https://github.com/flow-tcg/flow-brand">GitHub ↗</a>
-            <p class="footer-meta">&copy; 2027 (주)플로우 · Flow Co., Ltd.</p>
+            <p class="footer-meta">{{ T "footer_meta" }}</p>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2027 (주)플로우 · 열수송관 누수 감시장치 · 열배관 누수감시 시스템 · 지역난방</p>
+        <p>{{ T "footer_bottom_copy" }}</p>
         <p><a href="https://e-flow.co.kr">e-flow.co.kr</a></p>
       </div>
     </footer>

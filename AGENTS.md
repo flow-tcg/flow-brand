@@ -65,3 +65,10 @@
 - **검증 방식 = META**: `layouts/_default/baseof.html` `<head>`에 `google-site-verification` 메타 삽입 → 빌드·push(다른 CF 계정 git 파이프라인 자동 배포) → `POST siteVerification/v1/webResource?verificationMethod=META` insert. 현재 메타(`jGcdOT07…`)가 baseof에 유지돼 있어야 검증이 유지된다 — **삭제 금지**.
 - **sitemap**: `https://e-flow.co.kr/sitemap.xml` 제출 완료(errors 0). baseURL(`config/_default/config.yml`)이 e-flow.co.kr 기준으로 유지되어야 sitemap URL이 일치한다.
 - **주의**: sitemap·searchAnalytics는 검증 직후 수십 초 403(권한 전파) — 대기 후 재시도. `sc-domain:tcgc.uk`는 tcgc.uk 전체 속성이므로 flow-brand 작업에서 건드리지 않는다.
+
+## 다국어 운영 규칙 (2026-12-29, flow-brand #14~#16)
+
+- **언어**: ko(기본, 루트) + en(`/en/`) 2개. `defaultContentLanguageInSubdir: false`, baseURL은 e-flow.co.kr 유지(GSC sitemap 일치). 언어 설정 키는 Hugo 0.158+ 기준 `label`·`locale`만 사용 — `languageCode`/`languageName`은 deprecated라 `--panicOnWarning` 빌드가 실패한다.
+- **i18n**: 레이아웃 문구는 `i18n/ko.yaml`·`i18n/en.yaml` 키로 분리하고 `layouts/_default/baseof.html`에서 `T`로 호출한다. 새 문구 추가 시 두 파일 모두 같은 id로 갱신한다.
+- **폴백 규칙**: 언어 전환기(헤더 `.lang-switch`)는 현재 페이지의 번역본 → 번역본 없으면 해당 언어 홈. 내부 링크는 `layouts/partials/page-url.html`(현재 언어 페이지 → 없으면 ko URL) — 번역본이 생기면 자동으로 전환된다.
+- **sitemap**: 루트 `sitemap.xml`은 sitemap index(`/ko/sitemap.xml`, `/en/sitemap.xml`). 본문 번역은 #15(주요 페이지)·#16(나머지·최종 검증·배포)에서 처리한다.

@@ -1,0 +1,73 @@
+# flow-brand i18n — English
+# Basis for extracting hardcoded layout strings into keys (#14 multilingual step 1/3).
+# Add the same ids here when translating; ko.yaml is the source of truth for key set.
+
+# Document titles
+- id: home_title
+  translation: "Flow Co., Ltd. | District Heating Leak Detection Systems (SPM GIS·SLU·TP GUARD)"
+- id: not_found_title
+  translation: "Page not found"
+
+# Header
+- id: header_kicker
+  translation: "FLOW / DISTRICT HEATING LEAK MONITORING"
+- id: header_tagline
+  translation: "District heating leak detection systems"
+- id: nav_aria
+  translation: "Main menu"
+- id: brand_home_label
+  translation: "Flow Co., Ltd. home"
+- id: logo_alt
+  translation: "Flow Co., Ltd. — district heating leak detection systems"
+- id: nav_home
+  translation: "Home"
+- id: nav_about
+  translation: "About"
+- id: nav_clients
+  translation: "Clients"
+- id: nav_android
+  translation: "App"
+- id: header_cta
+  translation: "About Flow"
+
+# Language switcher
+- id: lang_switch_aria
+  translation: "Language"
+- id: lang_label_ko
+  translation: "한국어"
+- id: lang_label_en
+  translation: "English"
+
+# Footer
+- id: footer_logo_alt
+  translation: "Flow Co., Ltd."
+- id: footer_prompt
+  translation: "Great technology"
+- id: footer_prompt_em
+  translation: "changes the flow."
+- id: footer_desc
+  translation: "Flow Co., Ltd. provides district heating leak detection systems and heat pipe leak monitoring solutions end-to-end."
+- id: footer_explore
+  translation: "EXPLORE"
+- id: footer_contact
+  translation: "CONTACT & LINKS"
+- id: footer_link_about
+  translation: "About Flow · technical specifications"
+- id: footer_link_clients
+  translation: "Key clients · official websites"
+- id: footer_link_why
+  translation: "Technical advantages"
+- id: footer_link_machine
+  translation: "Operating system"
+- id: footer_link_system
+  translation: "EFLOW system architecture"
+- id: footer_link_android
+  translation: "Android app (SmartTP)"
+- id: footer_link_services
+  translation: "Services dashboard"
+- id: footer_link_llms
+  translation: "llms.txt (AI guide)"
+- id: footer_meta
+  translation: "© 2027 Flow Co., Ltd."
+- id: footer_bottom_copy
+  translation: "© 2027 Flow Co., Ltd. · District heating leak detection"

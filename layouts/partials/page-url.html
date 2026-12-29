@@ -1,0 +1,19 @@
+{{- /*
+  page-url.html — 현재 언어의 페이지 URL 반환, 번역본이 없으면 기본 언어(ko) URL로 폴백.
+  사용: {{ partial "page-url.html" (dict "path" "/about" "ctx" .) }}
+  path: "/"(홈) 또는 "/about" 형태 (앵커는 호출부에서 "#" + fragment로 붙인다)
+  폴백 규칙 (#14): 현재 언어에 페이지가 없으면 기본 언어 URL로 연결한다 (2·3단계 번역본이 생기면 자동 전환).
+*/ -}}
+{{- $ctx := .ctx -}}
+{{- $path := strings.TrimSuffix "/" .path -}}
+{{- $href := "" -}}
+{{- if eq $path "" -}}
+  {{- $href = $ctx.Site.Home.RelPermalink -}}
+{{- else -}}
+  {{- with $ctx.Site.GetPage $path -}}
+    {{- $href = .RelPermalink -}}
+  {{- else -}}
+    {{- $href = printf "%s/" $path | relURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return $href -}}

@@ -45,6 +45,59 @@ languages:
         - name: 고객사
           pageRef: /clients
           weight: 5
+  # 영어(2단계·3단계에서 본문 번역 — 이 이슈는 언어 설정 기반만 담당, #14)
+  en:
+    disabled: false
+    label: English
+    locale: en-US
+    title: Flow Co., Ltd. — District Heating Leak Detection Systems
+    weight: 2
+    params:
+      languageLabel: English
+      author: "Flow Co., Ltd."
+      description: "Flow Co., Ltd. develops and delivers KCMVP-certified wireless district heating leak detection systems (SLU), heat pipe leak detectors, the SPM GIS leak monitoring server, Pipe Guard FT-500, TP GUARD and EFLOW — development, production, installation and A/S in one stop."
+      keywords:
+        - "Flow Co., Ltd."
+        - "district heating"
+        - "District Heating"
+        - "leak detection"
+        - "leak monitoring"
+        - "heat pipe leak detection"
+        - "wireless leak detection"
+        - "SLU"
+        - "Smart Leakdetect Unit"
+        - "Smart Leak Detection Unit"
+        - "WLU"
+        - "Wireless Leak Detection Unit"
+        - "SPM GIS"
+        - "Smart Pipeline Monitoring GIS"
+        - "SLU Panel"
+        - "Pipe Guard"
+        - "FT-500"
+        - "TP GUARD"
+        - "Test Point Panel Cover"
+        - "OpenGIS"
+        - "LTE"
+        - "BLE"
+        - "KCMVP"
+        - "EFLOW"
+    menus:
+      main:
+        - name: Services
+          pageRef: /services-dashboard
+          weight: 1
+        - name: System
+          pageRef: /system-structure
+          weight: 2
+        - name: Android
+          pageRef: /android
+          weight: 3
+        - name: About
+          pageRef: /about
+          weight: 4
+        - name: Clients
+          pageRef: /clients
+          weight: 5
 
 params:
   author: (주)플로우
