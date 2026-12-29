@@ -71,3 +71,297 @@
   translation: "© 2027 (주)플로우 · Flow Co., Ltd."
 - id: footer_bottom_copy
   translation: "© 2027 (주)플로우 · 열수송관 누수 감시장치 · 열배관 누수감시 시스템 · 지역난방"
+
+# 메타·JSON-LD
+- id: og_image_alt
+  translation: "(주)플로우 — 열수송관 누수 감시장치·열배관 누수감시 시스템 전문 기업"
+- id: org_name
+  translation: "(주)플로우"
+- id: org_slogan
+  translation: "기술을 선도하는 기업"
+- id: org_founder
+  translation: "한경수"
+- id: org_founder_title
+  translation: "대표이사"
+- id: org_locality
+  translation: "안양시"
+- id: org_region
+  translation: "경기도"
+- id: org_country
+  translation: "대한민국"
+- id: breadcrumb_home
+  translation: "홈"
+- id: client_list_name
+  translation: "(주)플로우 주요 고객사 및 공식 홈페이지"
+- id: offer_catalog_name
+  translation: "열수송관 누수 감시장치 및 누수감시 시스템 라인업"
+
+# 홈 히어로
+- id: home_h1_line1
+  translation: "열수송관·열배관 누수 감시장치"
+- id: home_h1_brand
+  translation: "(주)플로우"
+- id: home_hero_lede
+  translation: "KCMVP 한국지역난방공사 단독 인증과 기존 WLU 완벽 호환, 750g 초경량·초저전력 무선 감시장치(SLU)와 SPM GIS·TP GUARD로 지역난방 누수감시의 표준을 만듭니다."
+- id: home_hero_cta
+  translation: "기술 장점 보기"
+- id: home_intro_aria
+  translation: "플로우 소개"
+- id: home_intro_h2
+  translation: "지역난방 현장에서 시작해,<br>운영의 언어로 답합니다."
+- id: home_intro_p
+  translation: "(주)플로우(Flow Co., Ltd.)는 2019년 설립 이래 열수송관 누수 감시장치와 열배관 누수 감시장치를 개발·생산·납품·설치·A/S 원스톱으로 제공합니다. 무선통신 열수송관 누수 감시장치(Smart Leakdetect Unit, SLU)와 기존 WLU(Wireless Leak Detection Unit) 호환 시스템, OpenGIS 기반 SPM GIS 서버, 현장 측정 IoT 시스템(EFLOW)으로 측정부터 판단까지 하나의 흐름으로 연결합니다."
+
+# 홈 제품
+- id: home_products_h2
+  translation: "열수송관 누수 감시장치 · 누수감시 시스템 라인업"
+- id: home_products_cta
+  translation: "제품 상세 보기"
+- id: home_spm_h3
+  translation: "SPM GIS (Smart Pipeline Monitoring GIS)"
+- id: home_spm_p
+  translation: "Open Geographic Information System(OpenGIS) 기반 컬러코드로 열수송관 상태(보온재·감지선·통신)를 시각화하는 열배관 누수 감시 서버. PC·태블릿·Mac·휴대폰 무설치 접속, 국토부 SHP 다운로드, 통합 현황판·실시간 SMS 경보를 제공합니다."
+- id: home_slu_h3
+  translation: "SLU (Smart Leakdetect Unit) · WLU 완벽 호환"
+- id: home_slu_p
+  translation: "LTE(Long Term Evolution, SKT) 무선통신과 BLE(Bluetooth Low Energy) 앱 제어를 지원하는 무선통신 열수송관 누수 감시장치. 750g 초경량·16mA/h 초저전력·자석 탈부착·SURGE Protector 내장, 채널당 12초 이내 측정, 한국지역난방공사 KCMVP 단독 인증."
+- id: home_panel_h3
+  translation: "SLU Panel (무선측정장치 판넬)"
+- id: home_panel_p
+  translation: "SUS304 1종·IP55 방수방진 지주형 판넬로 침수 시 장비와 배터리를 보호하고 차량 타격 시 부분 교체가 가능합니다. 10~20W 단결정 태양전지와 발주사 CI 레이저 각인을 지원합니다."
+- id: home_field_h3
+  translation: "Pipe Guard (FT-500) · TP GUARD · EFLOW"
+- id: home_field_p
+  translation: "470g 초경량·대화면 TFT COLOR LCD 현장측정장치(Pipe Guard FT-500), 디자인특허(30-1277427)·한국지역난방공사 약 1,000개소 공급 Test Point Panel Cover(TP GUARD), BLE 기반 현장 측정 IoT 시스템(EFLOW)을 함께 운영합니다."
+
+# 홈 기술 장점
+- id: home_why_h2
+  translation: "경쟁사·기존 장비 대비 (주)플로우의 기술 장점"
+- id: home_why_cta
+  translation: "전체 사양 보기"
+- id: home_tech_tag1
+  translation: "01 · 초경량 & 자석 탈부착"
+- id: home_tech_h3_1
+  translation: "750g SLU — 기존 3kg급 대비 1/4 무게"
+- id: home_tech_p_1
+  translation: "MAGNETIC 자석 탈부착 방식으로 판넬 내부 탈착·교체가 빠르고 이송 부담이 적으며, 내부 안테나 설계로 외부 돌출부가 없습니다."
+- id: home_tech_tag2
+  translation: "02 · 초저전력 & 장수명"
+- id: home_tech_h3_2
+  translation: "16mA/h 소비전력 — 4~7개월 연속 작동"
+- id: home_tech_p_2
+  translation: "타사 대비 현저히 낮은 소비전력으로 소형 12V/12A 배터리와 10W 태양전지만으로 하루 24회 측정 기준 4채널 4개월+, 2채널 7개월 이상 작동합니다."
+- id: home_tech_tag3
+  translation: "03 · 완벽 호환"
+- id: home_tech_h3_3
+  translation: "기존 WLU 판넬·결선 100% 호환"
+- id: home_tech_p_3
+  translation: "기존 WLU(Wireless Leak Detection Unit) 소프트웨어와 판넬 결선을 그대로 재사용하고 SURGE Protector를 내장해 교체 공사 부담을 줄입니다."
+- id: home_tech_tag4
+  translation: "04 · LTE + BLE 현장 제어"
+- id: home_tech_h3_4
+  translation: "판넬 개방 없는 안전 점검"
+- id: home_tech_p_4
+  translation: "LTE(SKT)망으로 전송속도 최대 30% 향상·채널당 12초 이내 측정, BLE 앱으로 판넬 도어를 열지 않고 현장에서 상태·루프를 측정합니다."
+- id: home_tech_tag5
+  translation: "05 · 침수방어 & 특허 커버"
+- id: home_tech_h3_5
+  translation: "SUS304·IP55 판넬 & TP GUARD 특허"
+- id: home_tech_p_5
+  translation: "지주형 조립식 판넬로 침수 방어와 부분 교체가 가능하며, TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427)와 한난 인증을 보유합니다."
+- id: home_tech_tag6
+  translation: "06 · 검증된 신뢰성"
+- id: home_tech_h3_6
+  translation: "KCMVP 단독 인증 & 원스톱 A/S"
+- id: home_tech_p_6
+  translation: "한국지역난방공사 KCMVP(Korea Cryptographic Module Validation Program) 단독 인증, ISO9001·ISO14001·기업부설연구소 기반으로 개발부터 설치·A/S까지 직접 수행합니다."
+
+# 홈 고객사
+- id: home_clients_h2
+  translation: "주요 고객사 및 공식 홈페이지 연결"
+- id: home_clients_cta
+  translation: "고객사 전체·납품 실적"
+- id: home_client_more_name
+  translation: "대륜발전(주) 외 7개사"
+- id: home_client_more_domain
+  translation: "+ 7 CLIENTS"
+- id: home_client_more_en
+  translation: "위드인천에너지 · 춘천에너지 · 무림파워텍 · 삼천리 · 부산환경공단 · 서울에너지공사 · DS파워"
+- id: home_client_more_desc
+  translation: "열수송관 누수감시장치 공급, 전체 점검, 계전 공사, TP GUARD 시범설치 등"
+- id: home_client_more_btn
+  translation: "15개 고객사 전체 보기 →"
+
+# 홈 FAQ
+- id: home_faq_h2
+  translation: "열수송관 누수 감시장치 자주 묻는 질문"
+- id: home_faq_q1
+  translation: "Q. 기존 WLU 감시장치를 (주)플로우 SLU로 교체할 수 있나요?"
+- id: home_faq_a1
+  translation: "네, SLU(Smart Leakdetect Unit / Smart Leak Detection Unit)는 기존 WLU(Wireless Leak Detection Unit) 제품 및 판넬 결선과 완벽 호환되며 SURGE Protector를 내장해 기존 배선을 그대로 사용할 수 있습니다."
+- id: home_faq_q2
+  translation: "Q. (주)플로우의 주요 기술 인증과 납품 고객사는 어디인가요?"
+- id: home_faq_a2
+  translation: "한국지역난방공사 KCMVP(Korea Cryptographic Module Validation Program) 단독 인증, ISO9001·ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, TP GUARD 디자인특허(30-1277427)를 보유하고 있으며 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워, 휴세스, 지역난방안전 등에 공급·유지관리하고 있습니다."
+- id: home_faq_q3
+  translation: "Q. SLU와 SPM GIS의 기술적 장점은 무엇인가요?"
+- id: home_faq_a3
+  translation: "SLU는 750g 초경량·16mA/h 초저전력으로 소형 배터리·태양전지만으로 4~7개월 작동하며, LTE(SKT)·BLE 앱 제어와 채널당 12초 이내 측정을 지원합니다. SPM GIS는 OpenGIS 기반 컬러코드 주제도와 국토부 SHP 변환, PC·태블릿·모바일 무설치 접속을 제공합니다."
+- id: home_faq_q4
+  translation: "Q. TP GUARD는 어떤 제품인가요?"
+- id: home_faq_a4
+  translation: "TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427, 2024.12.31~2044.11.30)와 한국지역난방공사 인증승인을 받은 스테인리스 Test Point 판넬 커버로, 시설물과 보행자 보호를 위해 한국지역난방공사 약 1,000개소에 공급되었습니다."
+
+# 홈 운영 지도
+- id: home_machine_h2
+  translation: "지금 플로우가<br>움직이는 방식"
+- id: home_machine_lede
+  translation: "대시보드의 정보를 운영 단위로 다시 묶었습니다. 각 영역을 눌러 현재 서비스의 역할과 상태를 확인할 수 있습니다."
+- id: home_machine_web
+  translation: "웹 서비스"
+- id: home_machine_mobile
+  translation: "모바일 서비스"
+- id: home_machine_backend
+  translation: "백엔드 & API"
+- id: home_status_live
+  translation: "운영 중"
+- id: home_status_progress
+  translation: "개발 중"
+- id: home_machine_web_desc
+  translation: "공식 홈페이지에서 회사 서비스, 기술 장점, 고객사 연결 정보를 안내합니다."
+- id: home_machine_web_link
+  translation: "회사 소개 보기 →"
+- id: home_machine_mobile_desc
+  translation: "Android(SmartTP)와 iOS 앱이 BLE 현장의 측정과 기록을 가까이에서 지원합니다."
+- id: home_machine_mobile_link
+  translation: "Android 앱 보기 →"
+- id: home_machine_backend_desc
+  translation: "API와 Cloudflare D1 데이터베이스가 EFLOW 서비스의 흐름을 안정적으로 이어줍니다."
+- id: home_machine_backend_link
+  translation: "시스템 구조 보기 →"
+
+# 홈 컨택
+- id: home_contact_h2
+  translation: "열수송관 누수 감시장치,<br>(주)플로우와 상담하세요."
+- id: home_contact_cta
+  translation: "고객사·레퍼런스 보기"
+
+# 소개 페이지 레이아웃
+- id: about_strip_aria
+  translation: "바로가기"
+- id: about_strip_tech
+  translation: "기술 장점"
+- id: about_strip_clients
+  translation: "주요 고객사·공식 홈페이지"
+- id: about_strip_system
+  translation: "EFLOW 시스템 구조"
+- id: about_strip_android
+  translation: "Android 앱 다운로드"
+- id: about_footer
+  translation: "(주)플로우(Flow Co., Ltd.) · 열수송관 누수 감시장치·열배관 누수감시 시스템 전문 기업 · 이 페이지는 사람과 AI 검색엔진 모두가 읽을 수 있도록 설계되었습니다."
+
+# 고객사 페이지 레이아웃
+- id: clients_section_h2
+  translation: "공식 홈페이지 연결 고객사·유관 기관 (15개)"
+- id: clients_section_p
+  translation: "각 기관명을 클릭하면 실측 검증된 공식 홈페이지로 바로 이동합니다."
+- id: clients_visit
+  translation: "공식 홈페이지 방문 ↗"
+- id: clients_strip_aria
+  translation: "관련 페이지"
+- id: clients_strip_specs
+  translation: "제품·기술 사양 보기"
+- id: clients_strip_why
+  translation: "경쟁사 대비 기술 장점"
+- id: clients_strip_system
+  translation: "EFLOW 시스템 구조"
+- id: clients_strip_app
+  translation: "Android 앱(SmartTP)"
+- id: clients_footer
+  translation: "(주)플로우(Flow Co., Ltd.) · 열수송관 누수 감시장치·열배관 누수감시 시스템 · 공식 홈페이지 연결 URL은 2026-12-24 기준 HTTP 200 실측 확인 완료."
+
+# 고객사 카드 (공통·이름)
+- id: client_kdhc_name
+  translation: "한국지역난방공사"
+- id: client_kdhc_desc
+  translation: "KCMVP 무선통신 열수송관 누수감시장치 단독 인증(F202S·F204S) 및 승인, TP GUARD 약 1,000개소 공급·인증승인, 전체 WLU 수리, 중소기업기술마켓 인증"
+- id: client_iae_name
+  translation: "인천공항에너지(주)"
+- id: client_iae_desc
+  translation: "열수송관 감시 시스템 유지관리·점검 용역 업체 선정(2021·2022), 열수송관 누수감시장치 점검용역 낙찰(2025)"
+- id: client_cherona_name
+  translation: "청라에너지(주)"
+- id: client_cherona_desc
+  translation: "열수송관 감시 시스템 유지관리·점검 용역(2021·2022), 열수송망 공간정보시스템(CEPIS/GIS) 유지보수(2023·2024), 감시장치 공급(2023·2025)"
+- id: client_gsp_name
+  translation: "GS파워(주)"
+- id: client_gsp_desc
+  translation: "부천 열수송관 누수감시장치용 판넬 및 장비 공급(2024·2025), 기존 운용 RACK 자사 서버 무상 설치 제공"
+- id: client_huces_name
+  translation: "(주)휴세스"
+- id: client_huces_desc
+  translation: "무선통신 열수송관 누수감시 시스템 납품(2022), 감시장치 공급(2023), 유지보수 계약(2024), 전용 CI 각인 판넬·TP GUARD 시범설치"
+- id: client_kdhsc_name
+  translation: "(주)지역난방안전"
+- id: client_kdhsc_desc
+  translation: "WLU A/S 업체 선정·WPS/485 통신케이블 공급(2020), 무선통신 열배관 감시장치용 배터리 공급(2021), Pipe Guard(FT-500) 납품(2022)"
+- id: client_inteco_name
+  translation: "인천종합에너지(주)"
+- id: client_inteco_en
+  translation: "Incheon Total Energy (구 INTECO)"
+- id: client_inteco_desc
+  translation: "열수송관 누수감시장치 및 SERVER 납품(2023), 열수송관 누수감시장치 및 판넬 공급(2025)"
+- id: client_npge_name
+  translation: "내포그린에너지(주)"
+- id: client_npge_desc
+  translation: "무선통신 열배관 감시장치 및 서버 납품(2022), 현장 설치 및 SPM GIS 운영"
+- id: client_daeryun_name
+  translation: "대륜발전(주)"
+- id: client_daeryun_desc
+  translation: "열수송관 누수감시 시스템 전체 점검 실시(2024)"
+- id: client_withie_name
+  translation: "위드인천에너지(주)"
+- id: client_withie_en
+  translation: "With Incheon Energy (구 미래엔인천에너지)"
+- id: client_withie_desc
+  translation: "열수송관 누수감시장치 공급(2023), 현장 설치"
+- id: client_chuncheon_name
+  translation: "춘천에너지(주)"
+- id: client_chuncheon_desc
+  translation: "열수송관 계전 공사(2025)"
+- id: client_moorim_name
+  translation: "무림파워텍(주)"
+- id: client_moorim_desc
+  translation: "TP GUARD 소량 시범설치, SPM GIS 운영"
+- id: client_samchully_name
+  translation: "삼천리(주)"
+- id: client_samchully_desc
+  translation: "지역난방·집단에너지 열수송관 누수감시 고객사"
+- id: client_beco_name
+  translation: "부산환경공단"
+- id: client_beco_desc
+  translation: "집단에너지·열수송관 누수감시 고객사"
+- id: client_seoul_name
+  translation: "서울에너지공사"
+- id: client_seoul_desc
+  translation: "열수송관 에너지 유관 기관"
+
+# 서비스 현황 레이아웃
+- id: services_lastmod
+  translation: "최종 업데이트"
+- id: services_audience
+  translation: "이 페이지는 사람과 agents 모두가 읽을 수 있도록 설계되었습니다."
+
+# 404
+- id: not_found_h1
+  translation: "요청하신 페이지를 찾을 수 없습니다."
+- id: not_found_desc
+  translation: "주소가 변경되었거나 삭제된 페이지일 수 있습니다. 아래 링크에서 다시 이동해 주세요."
+- id: not_found_home
+  translation: "홈으로 이동 →"
+- id: not_found_about
+  translation: "(주)플로우 소개·기술 사양 →"
+- id: not_found_clients
+  translation: "주요 고객사·공식 홈페이지 연결 →"
+- id: not_found_android
+  translation: "Android 앱 다운로드 →"

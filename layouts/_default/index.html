@@ -3,18 +3,18 @@
   <section class="home-hero" aria-labelledby="home-title">
     <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="hero-kicker"><span class="status-dot"></span> KCMVP CERTIFIED · WLU COMPATIBLE · FLOW</div>
-    <h1 id="home-title">열수송관·열배관 누수 감시장치<br><span class="hero-brand">(주)플로우</span></h1>
+    <h1 id="home-title">{{ T "home_h1_line1" }}<br><span class="hero-brand">{{ T "home_h1_brand" }}</span></h1>
     <div class="hero-bottom">
-      <p class="hero-lede">KCMVP 한국지역난방공사 단독 인증과 기존 WLU 완벽 호환, 750g 초경량·초저전력 무선 감시장치(SLU)와 SPM GIS·TP GUARD로 지역난방 누수감시의 표준을 만듭니다.</p>
-      <a class="arrow-link" href="#why-flow">기술 장점 보기 <span>↘</span></a>
+      <p class="hero-lede">{{ T "home_hero_lede" }}</p>
+      <a class="arrow-link" href="#why-flow">{{ T "home_hero_cta" }} <span>↘</span></a>
     </div>
   </section>
 
-  <section class="home-intro" aria-label="플로우 소개">
+  <section class="home-intro" aria-label="{{ T "home_intro_aria" }}">
     <p class="section-label">01 / WHAT WE DO</p>
     <div class="intro-grid">
-      <h2>지역난방 현장에서 시작해,<br>운영의 언어로 답합니다.</h2>
-      <p>(주)플로우(Flow Co., Ltd.)는 2019년 설립 이래 열수송관 누수 감시장치와 열배관 누수 감시장치를 개발·생산·납품·설치·A/S 원스톱으로 제공합니다. 무선통신 열수송관 누수 감시장치(Smart Leakdetect Unit, SLU)와 기존 WLU(Wireless Leak Detection Unit) 호환 시스템, OpenGIS 기반 SPM GIS 서버, 현장 측정 IoT 시스템(EFLOW)으로 측정부터 판단까지 하나의 흐름으로 연결합니다.</p>
+      <h2>{{ T "home_intro_h2" | safeHTML }}</h2>
+      <p>{{ T "home_intro_p" }}</p>
     </div>
   </section>
 
@@ -22,30 +22,30 @@
     <div class="section-heading">
       <div>
         <p class="section-label">02 / PRODUCTS &amp; FEATURES</p>
-        <h2 id="products-title">열수송관 누수 감시장치 · 누수감시 시스템 라인업</h2>
+        <h2 id="products-title">{{ T "home_products_h2" }}</h2>
       </div>
-      <a class="arrow-link" href="{{ "about/" | relURL }}">제품 상세 보기 <span>↗</span></a>
+      <a class="arrow-link" href="{{ partial "page-url.html" (dict "path" "/about" "ctx" .) }}">{{ T "home_products_cta" }} <span>↗</span></a>
     </div>
     <div class="product-grid">
       <article class="product-card">
         <span class="product-tag">SERVER · OPENGIS</span>
-        <h3>SPM GIS (Smart Pipeline Monitoring GIS)</h3>
-        <p>Open Geographic Information System(OpenGIS) 기반 컬러코드로 열수송관 상태(보온재·감지선·통신)를 시각화하는 열배관 누수 감시 서버. PC·태블릿·Mac·휴대폰 무설치 접속, 국토부 SHP 다운로드, 통합 현황판·실시간 SMS 경보를 제공합니다.</p>
+        <h3>{{ T "home_spm_h3" }}</h3>
+        <p>{{ T "home_spm_p" }}</p>
       </article>
       <article class="product-card">
         <span class="product-tag">WIRELESS · LTE / BLE · KCMVP</span>
-        <h3>SLU (Smart Leakdetect Unit) · WLU 완벽 호환</h3>
-        <p>LTE(Long Term Evolution, SKT) 무선통신과 BLE(Bluetooth Low Energy) 앱 제어를 지원하는 무선통신 열수송관 누수 감시장치. 750g 초경량·16mA/h 초저전력·자석 탈부착·SURGE Protector 내장, 채널당 12초 이내 측정, 한국지역난방공사 KCMVP 단독 인증.</p>
+        <h3>{{ T "home_slu_h3" }}</h3>
+        <p>{{ T "home_slu_p" }}</p>
       </article>
       <article class="product-card">
         <span class="product-tag">PANEL · SUS304 / IP55</span>
-        <h3>SLU Panel (무선측정장치 판넬)</h3>
-        <p>SUS304 1종·IP55 방수방진 지주형 판넬로 침수 시 장비와 배터리를 보호하고 차량 타격 시 부분 교체가 가능합니다. 10~20W 단결정 태양전지와 발주사 CI 레이저 각인을 지원합니다.</p>
+        <h3>{{ T "home_panel_h3" }}</h3>
+        <p>{{ T "home_panel_p" }}</p>
       </article>
       <article class="product-card">
         <span class="product-tag">FIELD &amp; COVER · PATENT</span>
-        <h3>Pipe Guard (FT-500) · TP GUARD · EFLOW</h3>
-        <p>470g 초경량·대화면 TFT COLOR LCD 현장측정장치(Pipe Guard FT-500), 디자인특허(30-1277427)·한국지역난방공사 약 1,000개소 공급 Test Point Panel Cover(TP GUARD), BLE 기반 현장 측정 IoT 시스템(EFLOW)을 함께 운영합니다.</p>
+        <h3>{{ T "home_field_h3" }}</h3>
+        <p>{{ T "home_field_p" }}</p>
       </article>
     </div>
   </section>
@@ -54,40 +54,40 @@
     <div class="section-heading">
       <div>
         <p class="section-label">03 / WHY FLOW — TECHNICAL ADVANTAGES</p>
-        <h2 id="why-flow-title">경쟁사·기존 장비 대비 (주)플로우의 기술 장점</h2>
+        <h2 id="why-flow-title">{{ T "home_why_h2" }}</h2>
       </div>
-      <a class="arrow-link" href="{{ "about/" | relURL }}">전체 사양 보기 <span>↗</span></a>
+      <a class="arrow-link" href="{{ partial "page-url.html" (dict "path" "/about" "ctx" .) }}">{{ T "home_why_cta" }} <span>↗</span></a>
     </div>
     <div class="tech-grid">
       <article class="tech-card">
-        <span class="tech-card-tag">01 · 초경량 &amp; 자석 탈부착</span>
-        <h3>750g SLU — 기존 3kg급 대비 1/4 무게</h3>
-        <p>MAGNETIC 자석 탈부착 방식으로 판넬 내부 탈착·교체가 빠르고 이송 부담이 적으며, 내부 안테나 설계로 외부 돌출부가 없습니다.</p>
+        <span class="tech-card-tag">{{ T "home_tech_tag1" }}</span>
+        <h3>{{ T "home_tech_h3_1" }}</h3>
+        <p>{{ T "home_tech_p_1" }}</p>
       </article>
       <article class="tech-card">
-        <span class="tech-card-tag">02 · 초저전력 &amp; 장수명</span>
-        <h3>16mA/h 소비전력 — 4~7개월 연속 작동</h3>
-        <p>타사 대비 현저히 낮은 소비전력으로 소형 12V/12A 배터리와 10W 태양전지만으로 하루 24회 측정 기준 4채널 4개월+, 2채널 7개월 이상 작동합니다.</p>
+        <span class="tech-card-tag">{{ T "home_tech_tag2" }}</span>
+        <h3>{{ T "home_tech_h3_2" }}</h3>
+        <p>{{ T "home_tech_p_2" }}</p>
       </article>
       <article class="tech-card">
-        <span class="tech-card-tag">03 · 완벽 호환</span>
-        <h3>기존 WLU 판넬·결선 100% 호환</h3>
-        <p>기존 WLU(Wireless Leak Detection Unit) 소프트웨어와 판넬 결선을 그대로 재사용하고 SURGE Protector를 내장해 교체 공사 부담을 줄입니다.</p>
+        <span class="tech-card-tag">{{ T "home_tech_tag3" }}</span>
+        <h3>{{ T "home_tech_h3_3" }}</h3>
+        <p>{{ T "home_tech_p_3" }}</p>
       </article>
       <article class="tech-card">
-        <span class="tech-card-tag">04 · LTE + BLE 현장 제어</span>
-        <h3>판넬 개방 없는 안전 점검</h3>
-        <p>LTE(SKT)망으로 전송속도 최대 30% 향상·채널당 12초 이내 측정, BLE 앱으로 판넬 도어를 열지 않고 현장에서 상태·루프를 측정합니다.</p>
+        <span class="tech-card-tag">{{ T "home_tech_tag4" }}</span>
+        <h3>{{ T "home_tech_h3_4" }}</h3>
+        <p>{{ T "home_tech_p_4" }}</p>
       </article>
       <article class="tech-card">
-        <span class="tech-card-tag">05 · 침수방어 &amp; 특허 커버</span>
-        <h3>SUS304·IP55 판넬 &amp; TP GUARD 특허</h3>
-        <p>지주형 조립식 판넬로 침수 방어와 부분 교체가 가능하며, TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427)와 한난 인증을 보유합니다.</p>
+        <span class="tech-card-tag">{{ T "home_tech_tag5" }}</span>
+        <h3>{{ T "home_tech_h3_5" }}</h3>
+        <p>{{ T "home_tech_p_5" }}</p>
       </article>
       <article class="tech-card">
-        <span class="tech-card-tag">06 · 검증된 신뢰성</span>
-        <h3>KCMVP 단독 인증 &amp; 원스톱 A/S</h3>
-        <p>한국지역난방공사 KCMVP(Korea Cryptographic Module Validation Program) 단독 인증, ISO9001·ISO14001·기업부설연구소 기반으로 개발부터 설치·A/S까지 직접 수행합니다.</p>
+        <span class="tech-card-tag">{{ T "home_tech_tag6" }}</span>
+        <h3>{{ T "home_tech_h3_6" }}</h3>
+        <p>{{ T "home_tech_p_6" }}</p>
       </article>
     </div>
   </section>
@@ -96,91 +96,91 @@
     <div class="section-heading">
       <div>
         <p class="section-label">04 / KEY CLIENTS &amp; OFFICIAL LINKS</p>
-        <h2 id="clients-title">주요 고객사 및 공식 홈페이지 연결</h2>
+        <h2 id="clients-title">{{ T "home_clients_h2" }}</h2>
       </div>
-      <a class="arrow-link" href="{{ "clients/" | relURL }}">고객사 전체·납품 실적 <span>↗</span></a>
+      <a class="arrow-link" href="{{ partial "page-url.html" (dict "path" "/clients" "ctx" .) }}">{{ T "home_clients_cta" }} <span>↗</span></a>
     </div>
     <div class="client-grid">
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="https://www.kdhc.co.kr" target="_blank" rel="noopener external">한국지역난방공사</a>
+          <a class="client-name" href="https://www.kdhc.co.kr" target="_blank" rel="noopener external">{{ T "client_kdhc_name" }}</a>
           <span class="client-domain">kdhc.co.kr</span>
         </div>
         <span class="client-en">Korea District Heating Corporation (KDHC)</span>
-        <p class="client-desc">KCMVP 무선열수송관 누수감시장치 단독 인증, TP GUARD 약 1,000개소 공급, 전체 WLU 수리</p>
-        <a class="client-link-btn" href="https://www.kdhc.co.kr" target="_blank" rel="noopener external" aria-label="한국지역난방공사 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+        <p class="client-desc">{{ T "client_kdhc_desc" }}</p>
+        <a class="client-link-btn" href="https://www.kdhc.co.kr" target="_blank" rel="noopener external" aria-label="{{ T "client_kdhc_name" }}">{{ T "clients_visit" }}</a>
       </article>
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="https://www.iae.co.kr" target="_blank" rel="noopener external">인천공항에너지(주)</a>
+          <a class="client-name" href="https://www.iae.co.kr" target="_blank" rel="noopener external">{{ T "client_iae_name" }}</a>
           <span class="client-domain">iae.co.kr</span>
         </div>
         <span class="client-en">Incheon Airport Energy (ICE)</span>
-        <p class="client-desc">열수송관 감시 시스템 유지관리·점검 용역(2021·2022), 누수감시장치 점검용역 낙찰(2025)</p>
-        <a class="client-link-btn" href="https://www.iae.co.kr" target="_blank" rel="noopener external" aria-label="인천공항에너지 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+        <p class="client-desc">{{ T "client_iae_desc" }}</p>
+        <a class="client-link-btn" href="https://www.iae.co.kr" target="_blank" rel="noopener external" aria-label="{{ T "client_iae_name" }}">{{ T "clients_visit" }}</a>
       </article>
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="http://www.e-cheongna.co.kr" target="_blank" rel="noopener external">청라에너지(주)</a>
+          <a class="client-name" href="http://www.e-cheongna.co.kr" target="_blank" rel="noopener external">{{ T "client_cherona_name" }}</a>
           <span class="client-domain">e-cheongna.co.kr</span>
         </div>
         <span class="client-en">Cheongna Energy (CHERONA ENERGY)</span>
-        <p class="client-desc">감시 시스템 유지보수·열수송망 공간정보시스템(CEPIS/GIS) 유지보수·감시장치 공급</p>
-        <a class="client-link-btn" href="http://www.e-cheongna.co.kr" target="_blank" rel="noopener external" aria-label="청라에너지 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+        <p class="client-desc">{{ T "client_cherona_desc" }}</p>
+        <a class="client-link-btn" href="http://www.e-cheongna.co.kr" target="_blank" rel="noopener external" aria-label="{{ T "client_cherona_name" }}">{{ T "clients_visit" }}</a>
       </article>
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="https://www.gspower.co.kr" target="_blank" rel="noopener external">GS파워(주)</a>
+          <a class="client-name" href="https://www.gspower.co.kr" target="_blank" rel="noopener external">{{ T "client_gsp_name" }}</a>
           <span class="client-domain">gspower.co.kr</span>
         </div>
         <span class="client-en">GS Power (GSP)</span>
-        <p class="client-desc">부천 열수송관 누수감시장치용 판넬·장비 공급(2024·2025), 기존 운용 RACK 자사 서버 무상 설치</p>
-        <a class="client-link-btn" href="https://www.gspower.co.kr" target="_blank" rel="noopener external" aria-label="GS파워 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+        <p class="client-desc">{{ T "client_gsp_desc" }}</p>
+        <a class="client-link-btn" href="https://www.gspower.co.kr" target="_blank" rel="noopener external" aria-label="{{ T "client_gsp_name" }}">{{ T "clients_visit" }}</a>
       </article>
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="https://www.huces.co.kr" target="_blank" rel="noopener external">(주)휴세스</a>
+          <a class="client-name" href="https://www.huces.co.kr" target="_blank" rel="noopener external">{{ T "client_huces_name" }}</a>
           <span class="client-domain">huces.co.kr</span>
         </div>
         <span class="client-en">HUCES</span>
-        <p class="client-desc">무선 열수송관 누수감시 시스템 납품·유지보수, 전용 CI 각인 판넬·TP GUARD 시범설치</p>
-        <a class="client-link-btn" href="https://www.huces.co.kr" target="_blank" rel="noopener external" aria-label="휴세스 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+        <p class="client-desc">{{ T "client_huces_desc" }}</p>
+        <a class="client-link-btn" href="https://www.huces.co.kr" target="_blank" rel="noopener external" aria-label="{{ T "client_huces_name" }}">{{ T "clients_visit" }}</a>
       </article>
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="https://www.kdhsc.co.kr" target="_blank" rel="noopener external">(주)지역난방안전</a>
+          <a class="client-name" href="https://www.kdhsc.co.kr" target="_blank" rel="noopener external">{{ T "client_kdhsc_name" }}</a>
           <span class="client-domain">kdhsc.co.kr</span>
         </div>
         <span class="client-en">Korea District Heating Safety</span>
-        <p class="client-desc">WLU A/S·WPS/485 통신케이블·배터리 공급, 휴대용 현장측정장치(Pipe Guard FT-500) 납품</p>
-        <a class="client-link-btn" href="https://www.kdhsc.co.kr" target="_blank" rel="noopener external" aria-label="지역난방안전 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+        <p class="client-desc">{{ T "client_kdhsc_desc" }}</p>
+        <a class="client-link-btn" href="https://www.kdhsc.co.kr" target="_blank" rel="noopener external" aria-label="{{ T "client_kdhsc_name" }}">{{ T "clients_visit" }}</a>
       </article>
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="https://www.e-inteco.co.kr" target="_blank" rel="noopener external">인천종합에너지(주)</a>
+          <a class="client-name" href="https://www.e-inteco.co.kr" target="_blank" rel="noopener external">{{ T "client_inteco_name" }}</a>
           <span class="client-domain">e-inteco.co.kr</span>
         </div>
-        <span class="client-en">Incheon Total Energy (구 INTECO)</span>
-        <p class="client-desc">열수송관 누수감시장치 및 SERVER 납품(2023), 감시장치 및 판넬 공급(2025)</p>
-        <a class="client-link-btn" href="https://www.e-inteco.co.kr" target="_blank" rel="noopener external" aria-label="인천종합에너지 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+        <span class="client-en">{{ T "client_inteco_en" }}</span>
+        <p class="client-desc">{{ T "client_inteco_desc" }}</p>
+        <a class="client-link-btn" href="https://www.e-inteco.co.kr" target="_blank" rel="noopener external" aria-label="{{ T "client_inteco_name" }}">{{ T "clients_visit" }}</a>
       </article>
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="http://www.npge.co.kr" target="_blank" rel="noopener external">내포그린에너지(주)</a>
+          <a class="client-name" href="http://www.npge.co.kr" target="_blank" rel="noopener external">{{ T "client_npge_name" }}</a>
           <span class="client-domain">npge.co.kr</span>
         </div>
         <span class="client-en">Naepo Green Energy (NPGE)</span>
-        <p class="client-desc">무선 열배관 감시장치 및 서버 납품(2022), 현장 설치·SPM GIS 운영</p>
-        <a class="client-link-btn" href="http://www.npge.co.kr" target="_blank" rel="noopener external" aria-label="내포그린에너지 공식 홈페이지">공식 홈페이지 방문 ↗</a>
+        <p class="client-desc">{{ T "client_npge_desc" }}</p>
+        <a class="client-link-btn" href="http://www.npge.co.kr" target="_blank" rel="noopener external" aria-label="{{ T "client_npge_name" }}">{{ T "clients_visit" }}</a>
       </article>
       <article class="client-card">
         <div class="client-card-head">
-          <a class="client-name" href="https://www.daeryunpower.com" target="_blank" rel="noopener external">대륜발전(주) 외 7개사</a>
-          <span class="client-domain">+ 7 CLIENTS</span>
+          <a class="client-name" href="https://www.daeryunpower.com" target="_blank" rel="noopener external">{{ T "home_client_more_name" }}</a>
+          <span class="client-domain">{{ T "home_client_more_domain" }}</span>
         </div>
-        <span class="client-en">위드인천에너지 · 춘천에너지 · 무림파워텍 · 삼천리 · 부산환경공단 · 서울에너지공사 · DS파워</span>
-        <p class="client-desc">열수송관 누수감시장치 공급, 전체 점검, 계전 공사, TP GUARD 시범설치 등</p>
-        <a class="client-link-btn" href="{{ "clients/" | relURL }}">15개 고객사 전체 보기 →</a>
+        <span class="client-en">{{ T "home_client_more_en" }}</span>
+        <p class="client-desc">{{ T "home_client_more_desc" }}</p>
+        <a class="client-link-btn" href="{{ partial "page-url.html" (dict "path" "/clients" "ctx" .) }}">{{ T "home_client_more_btn" }}</a>
       </article>
     </div>
   </section>
@@ -189,25 +189,25 @@
     <div class="section-heading">
       <div>
         <p class="section-label">05 / FREQUENTLY ASKED QUESTIONS</p>
-        <h2 id="faq-title">열수송관 누수 감시장치 자주 묻는 질문</h2>
+        <h2 id="faq-title">{{ T "home_faq_h2" }}</h2>
       </div>
     </div>
     <div class="faq-list">
       <article class="faq-item">
-        <h3>Q. 기존 WLU 감시장치를 (주)플로우 SLU로 교체할 수 있나요?</h3>
-        <p>네, SLU(Smart Leakdetect Unit / Smart Leak Detection Unit)는 기존 WLU(Wireless Leak Detection Unit) 제품 및 판넬 결선과 완벽 호환되며 SURGE Protector를 내장해 기존 배선을 그대로 사용할 수 있습니다.</p>
+        <h3>{{ T "home_faq_q1" }}</h3>
+        <p>{{ T "home_faq_a1" }}</p>
       </article>
       <article class="faq-item">
-        <h3>Q. (주)플로우의 주요 기술 인증과 납품 고객사는 어디인가요?</h3>
-        <p>한국지역난방공사 KCMVP(Korea Cryptographic Module Validation Program) 단독 인증, ISO9001·ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, TP GUARD 디자인특허(30-1277427)를 보유하고 있으며 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워, 휴세스, 지역난방안전 등에 공급·유지관리하고 있습니다.</p>
+        <h3>{{ T "home_faq_q2" }}</h3>
+        <p>{{ T "home_faq_a2" }}</p>
       </article>
       <article class="faq-item">
-        <h3>Q. SLU와 SPM GIS의 기술적 장점은 무엇인가요?</h3>
-        <p>SLU는 750g 초경량·16mA/h 초저전력으로 소형 배터리·태양전지만으로 4~7개월 작동하며, LTE(SKT)·BLE 앱 제어와 채널당 12초 이내 측정을 지원합니다. SPM GIS는 OpenGIS 기반 컬러코드 주제도와 국토부 SHP 변환, PC·태블릿·모바일 무설치 접속을 제공합니다.</p>
+        <h3>{{ T "home_faq_q3" }}</h3>
+        <p>{{ T "home_faq_a3" }}</p>
       </article>
       <article class="faq-item">
-        <h3>Q. TP GUARD는 어떤 제품인가요?</h3>
-        <p>TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427, 2024.12.31~2044.11.30)와 한국지역난방공사 인증승인을 받은 스테인리스 Test Point 판넬 커버로, 시설물과 보행자 보호를 위해 한국지역난방공사 약 1,000개소에 공급되었습니다.</p>
+        <h3>{{ T "home_faq_q4" }}</h3>
+        <p>{{ T "home_faq_a4" }}</p>
       </article>
     </div>
   </section>
@@ -216,22 +216,22 @@
     <div class="machine-heading">
       <div>
         <p class="section-label">06 / OPERATING MAP</p>
-        <h2 id="machine-title">지금 플로우가<br>움직이는 방식</h2>
+        <h2 id="machine-title">{{ T "home_machine_h2" | safeHTML }}</h2>
       </div>
-      <p>대시보드의 정보를 운영 단위로 다시 묶었습니다. 각 영역을 눌러 현재 서비스의 역할과 상태를 확인할 수 있습니다.</p>
+      <p>{{ T "home_machine_lede" }}</p>
     </div>
     <div class="machine-list">
       <details open>
-        <summary><span class="machine-no">01</span><strong>웹 서비스</strong><span class="machine-status live">운영 중</span></summary>
-        <div class="machine-detail"><p>공식 홈페이지에서 회사 서비스, 기술 장점, 고객사 연결 정보를 안내합니다.</p><a href="/about/">회사 소개 보기 →</a></div>
+        <summary><span class="machine-no">01</span><strong>{{ T "home_machine_web" }}</strong><span class="machine-status live">{{ T "home_status_live" }}</span></summary>
+        <div class="machine-detail"><p>{{ T "home_machine_web_desc" }}</p><a href="{{ partial "page-url.html" (dict "path" "/about" "ctx" .) }}">{{ T "home_machine_web_link" }}</a></div>
       </details>
       <details>
-        <summary><span class="machine-no">02</span><strong>모바일 서비스</strong><span class="machine-status progress">개발 중</span></summary>
-        <div class="machine-detail"><p>Android(SmartTP)와 iOS 앱이 BLE 현장의 측정과 기록을 가까이에서 지원합니다.</p><a href="{{ "android/" | relURL }}">Android 앱 보기 →</a></div>
+        <summary><span class="machine-no">02</span><strong>{{ T "home_machine_mobile" }}</strong><span class="machine-status progress">{{ T "home_status_progress" }}</span></summary>
+        <div class="machine-detail"><p>{{ T "home_machine_mobile_desc" }}</p><a href="{{ partial "page-url.html" (dict "path" "/android" "ctx" .) }}">{{ T "home_machine_mobile_link" }}</a></div>
       </details>
       <details>
-        <summary><span class="machine-no">03</span><strong>백엔드 &amp; API</strong><span class="machine-status live">운영 중</span></summary>
-        <div class="machine-detail"><p>API와 Cloudflare D1 데이터베이스가 EFLOW 서비스의 흐름을 안정적으로 이어줍니다.</p><a href="{{ "system-structure/" | relURL }}">시스템 구조 보기 →</a></div>
+        <summary><span class="machine-no">03</span><strong>{{ T "home_machine_backend" }}</strong><span class="machine-status live">{{ T "home_status_live" }}</span></summary>
+        <div class="machine-detail"><p>{{ T "home_machine_backend_desc" }}</p><a href="{{ partial "page-url.html" (dict "path" "/system-structure" "ctx" .) }}">{{ T "home_machine_backend_link" }}</a></div>
       </details>
     </div>
   </section>
@@ -239,8 +239,8 @@
   <section class="home-contact">
     <p class="section-label">07 / KEEP IN TOUCH</p>
     <div class="contact-row">
-      <h2>열수송관 누수 감시,<br>(주)플로우와 상담하세요.</h2>
-      <a class="contact-button" href="{{ "clients/" | relURL }}">고객사·레퍼런스 보기 <span>↗</span></a>
+      <h2>{{ T "home_contact_h2" | safeHTML }}</h2>
+      <a class="contact-button" href="{{ partial "page-url.html" (dict "path" "/clients" "ctx" .) }}">{{ T "home_contact_cta" }} <span>↗</span></a>
     </div>
   </section>
 </div>

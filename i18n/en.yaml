@@ -71,3 +71,297 @@
   translation: "© 2027 Flow Co., Ltd."
 - id: footer_bottom_copy
   translation: "© 2027 Flow Co., Ltd. · District heating leak detection"
+
+# Meta / JSON-LD
+- id: og_image_alt
+  translation: "Flow Co., Ltd. — district heating leak detection systems"
+- id: org_name
+  translation: "Flow Co., Ltd."
+- id: org_slogan
+  translation: "A technology-leading company"
+- id: org_founder
+  translation: "Kyungsoo Han"
+- id: org_founder_title
+  translation: "CEO"
+- id: org_locality
+  translation: "Anyang-si"
+- id: org_region
+  translation: "Gyeonggi-do"
+- id: org_country
+  translation: "South Korea"
+- id: breadcrumb_home
+  translation: "Home"
+- id: client_list_name
+  translation: "Flow Co., Ltd. key clients and official websites"
+- id: offer_catalog_name
+  translation: "District heating leak detection devices and monitoring systems lineup"
+
+# Home hero
+- id: home_h1_line1
+  translation: "District heating & heat pipe leak detection"
+- id: home_h1_brand
+  translation: "Flow Co., Ltd."
+- id: home_hero_lede
+  translation: "KCMVP sole certification from Korea District Heating Corporation, full WLU compatibility, and the 750g ultra-light ultra-low-power wireless detector (SLU) with SPM GIS and TP GUARD — setting the standard for district heating leak monitoring."
+- id: home_hero_cta
+  translation: "See technical advantages"
+- id: home_intro_aria
+  translation: "About Flow"
+- id: home_intro_h2
+  translation: "Starting on the district heating field,<br>answered in the language of operations."
+- id: home_intro_p
+  translation: "Flow Co., Ltd. has delivered district heating and heat pipe leak detectors end-to-end — development, production, delivery, installation and A/S — since 2019. Our wireless leak detection unit (Smart Leakdetect Unit, SLU), WLU-compatible systems, OpenGIS-based SPM GIS server, and field measurement IoT system (EFLOW) connect measurement to decision in one flow."
+
+# Home products
+- id: home_products_h2
+  translation: "District heating leak detection · monitoring systems lineup"
+- id: home_products_cta
+  translation: "Product details"
+- id: home_spm_h3
+  translation: "SPM GIS (Smart Pipeline Monitoring GIS)"
+- id: home_spm_p
+  translation: "A heat pipe leak monitoring server that visualizes district heating pipe status (insulation, sensing wire, communications) with OpenGIS-based color codes. Install-free access from PC, tablet, Mac and phone, MOIS SHP download, unified dashboard and real-time SMS alerts."
+- id: home_slu_h3
+  translation: "SLU (Smart Leakdetect Unit) · Fully WLU-compatible"
+- id: home_slu_p
+  translation: "Wireless district heating leak detector with LTE (SKT) connectivity and BLE app control. 750g ultra-light, 16mA/h ultra-low power, magnetic mount, built-in SURGE Protector, measurement within 12 seconds per channel, KCMVP sole certification from Korea District Heating Corporation."
+- id: home_panel_h3
+  translation: "SLU Panel (wireless detector panel)"
+- id: home_panel_p
+  translation: "Pole-mounted SUS304 Grade 1 · IP55 waterproof/dustproof panel that protects equipment and batteries on flooding and allows partial replacement after vehicle impact. Supports 10–20W monocrystalline solar and client CI laser engraving."
+- id: home_field_h3
+  translation: "Pipe Guard (FT-500) · TP GUARD · EFLOW"
+- id: home_field_p
+  translation: "We also operate the 470g ultra-light large TFT COLOR LCD field meter (Pipe Guard FT-500), the design-patented (30-1277427) Test Point Panel Cover (TP GUARD) supplied to about 1,000 Korea District Heating Corporation sites, and the BLE field measurement IoT system (EFLOW)."
+
+# Home technical advantages
+- id: home_why_h2
+  translation: "Technical advantages vs. competitors and legacy equipment"
+- id: home_why_cta
+  translation: "Full specifications"
+- id: home_tech_tag1
+  translation: "01 · ULTRA-LIGHT & MAGNETIC MOUNT"
+- id: home_tech_h3_1
+  translation: "750g SLU — 1/4 the weight of legacy 3kg units"
+- id: home_tech_p_1
+  translation: "MAGNETIC attachment allows fast panel removal and replacement with less transport burden; internal antenna design means no external protrusions."
+- id: home_tech_tag2
+  translation: "02 · ULTRA-LOW POWER & LONG LIFE"
+- id: home_tech_h3_2
+  translation: "16mA/h power draw — 4–7 months continuous operation"
+- id: home_tech_p_2
+  translation: "Far lower power than competitors: with a small 12V/12A battery and 10W solar panel, runs 4+ months (4-channel) and 7+ months (2-channel) at 24 measurements per day."
+- id: home_tech_tag3
+  translation: "03 · FULL COMPATIBILITY"
+- id: home_tech_h3_3
+  translation: "100% compatible with legacy WLU panels and wiring"
+- id: home_tech_p_3
+  translation: "Reuses existing WLU (Wireless Leak Detection Unit) software and panel wiring, with built-in SURGE Protector to reduce replacement work."
+- id: home_tech_tag4
+  translation: "04 · LTE + BLE FIELD CONTROL"
+- id: home_tech_h3_4
+  translation: "Safe inspection without opening the panel"
+- id: home_tech_p_4
+  translation: "Up to 30% faster transmission over LTE (SKT), measurement within 12 seconds per channel, and BLE app status/loop checks without opening the panel door."
+- id: home_tech_tag5
+  translation: "05 · FLOOD PROTECTION & PATENTED COVER"
+- id: home_tech_h3_5
+  translation: "SUS304 · IP55 panel & TP GUARD patent"
+- id: home_tech_p_5
+  translation: "Pole-mounted modular panel for flood protection and partial replacement; TP GUARD (Test Point Panel Cover) holds design patent 30-1277427 and Korea District Heating Corporation certification."
+- id: home_tech_tag6
+  translation: "06 · PROVEN RELIABILITY"
+- id: home_tech_h3_6
+  translation: "KCMVP sole certification & one-stop A/S"
+- id: home_tech_p_6
+  translation: "Sole KCMVP (Korea Cryptographic Module Validation Program) certification from Korea District Heating Corporation, with in-house R&D covering development through installation and A/S under ISO9001 · ISO14001."
+
+# Home clients
+- id: home_clients_h2
+  translation: "Key clients and official website links"
+- id: home_clients_cta
+  translation: "All clients · delivery records"
+- id: home_client_more_name
+  translation: "Daeryun Power and 7 more"
+- id: home_client_more_domain
+  translation: "+ 7 CLIENTS"
+- id: home_client_more_en
+  translation: "With Incheon Energy · Chuncheon Energy · Moorim Powertech · Samchully · Busan Environmental Corporation · Seoul Energy Corporation · DS Power"
+- id: home_client_more_desc
+  translation: "Leak detector supply, full inspections, electrical construction, TP GUARD pilot installs, and more"
+- id: home_client_more_btn
+  translation: "View all 15 clients →"
+
+# Home FAQ
+- id: home_faq_h2
+  translation: "District heating leak detection FAQ"
+- id: home_faq_q1
+  translation: "Q. Can legacy WLU detectors be replaced with Flow SLU?"
+- id: home_faq_a1
+  translation: "Yes. SLU (Smart Leakdetect Unit / Smart Leak Detection Unit) is fully compatible with existing WLU (Wireless Leak Detection Unit) products and panel wiring, and the built-in SURGE Protector lets you reuse existing wiring."
+- id: home_faq_q2
+  translation: "Q. What are Flow's key certifications and delivery clients?"
+- id: home_faq_a2
+  translation: "We hold sole KCMVP certification from Korea District Heating Corporation, ISO9001 · ISO14001, MAIN-BIZ, PMS Level 3, technology evaluation T3, and TP GUARD design patent (30-1277427), and supply/maintain for Korea District Heating Corporation, Incheon Airport Energy, Cheongna Energy, GS Power, HUCES, Korea District Heating Safety, and others."
+- id: home_faq_q3
+  translation: "Q. What are the technical strengths of SLU and SPM GIS?"
+- id: home_faq_a3
+  translation: "SLU runs 4–7 months on small batteries/solar at 750g and 16mA/h, with LTE (SKT) · BLE app control and measurement within 12 seconds per channel. SPM GIS provides OpenGIS color-code maps, MOIS SHP conversion, and install-free PC/tablet/mobile access."
+- id: home_faq_q4
+  translation: "Q. What is TP GUARD?"
+- id: home_faq_a4
+  translation: "TP GUARD (Test Point Panel Cover) is a stainless Test Point panel cover with design patent 30-1277427 (2024.12.31–2044.11.30) and Korea District Heating Corporation certification, supplied to about 1,000 sites to protect facilities and pedestrians."
+
+# Home operating map
+- id: home_machine_h2
+  translation: "How Flow operates<br>today"
+- id: home_machine_lede
+  translation: "Dashboard information grouped by operating domain. Open each area to see the role and status of current services."
+- id: home_machine_web
+  translation: "Web services"
+- id: home_machine_mobile
+  translation: "Mobile services"
+- id: home_machine_backend
+  translation: "Backend & API"
+- id: home_status_live
+  translation: "Live"
+- id: home_status_progress
+  translation: "In development"
+- id: home_machine_web_desc
+  translation: "The official website presents company services, technical advantages and client links."
+- id: home_machine_web_link
+  translation: "View company overview →"
+- id: home_machine_mobile_desc
+  translation: "Android (SmartTP) and iOS apps support BLE field measurement and recording up close."
+- id: home_machine_mobile_link
+  translation: "View Android app →"
+- id: home_machine_backend_desc
+  translation: "API and Cloudflare D1 database keep the EFLOW service flow stable."
+- id: home_machine_backend_link
+  translation: "View system architecture →"
+
+# Home contact
+- id: home_contact_h2
+  translation: "District heating leak detection,<br>talk to Flow."
+- id: home_contact_cta
+  translation: "View clients & references"
+
+# About layout
+- id: about_strip_aria
+  translation: "Quick links"
+- id: about_strip_tech
+  translation: "Technical advantages"
+- id: about_strip_clients
+  translation: "Key clients · official websites"
+- id: about_strip_system
+  translation: "EFLOW system architecture"
+- id: about_strip_android
+  translation: "Android app download"
+- id: about_footer
+  translation: "Flow Co., Ltd. — district heating leak detection systems · This page is designed for both people and AI search engines."
+
+# Clients layout
+- id: clients_section_h2
+  translation: "Clients & related organizations with verified official sites (15)"
+- id: clients_section_p
+  translation: "Click an organization name to open its verified official website."
+- id: clients_visit
+  translation: "Visit official site ↗"
+- id: clients_strip_aria
+  translation: "Related pages"
+- id: clients_strip_specs
+  translation: "Product & technical specs"
+- id: clients_strip_why
+  translation: "Technical advantages"
+- id: clients_strip_system
+  translation: "EFLOW system architecture"
+- id: clients_strip_app
+  translation: "Android app (SmartTP)"
+- id: clients_footer
+  translation: "Flow Co., Ltd. · District heating leak detection · Official site URLs verified HTTP 200 as of 2026-12-24."
+
+# Client cards
+- id: client_kdhc_name
+  translation: "Korea District Heating Corporation"
+- id: client_kdhc_desc
+  translation: "Sole KCMVP wireless leak detector certification (F202S·F204S) and approval, TP GUARD supply to ~1,000 sites with certification, full WLU repair, SME Tech Market certification"
+- id: client_iae_name
+  translation: "Incheon Airport Energy Co., Ltd."
+- id: client_iae_desc
+  translation: "Selected for leak monitoring system maintenance & inspection (2021·2022), won leak detector inspection contract (2025)"
+- id: client_cherona_name
+  translation: "Cheongna Energy Co., Ltd."
+- id: client_cherona_desc
+  translation: "Leak monitoring maintenance & inspection (2021·2022), CEPIS/GIS spatial info system maintenance (2023·2024), detector supply (2023·2025)"
+- id: client_gsp_name
+  translation: "GS Power Co., Ltd."
+- id: client_gsp_desc
+  translation: "Bucheon district heating detector panel & equipment supply (2024·2025), free install of our server for existing RACK operations"
+- id: client_huces_name
+  translation: "HUCES Co., Ltd."
+- id: client_huces_desc
+  translation: "Wireless leak monitoring system delivery (2022), detector supply (2023), maintenance contract (2024), CI-etched panels · TP GUARD pilot install"
+- id: client_kdhsc_name
+  translation: "Korea District Heating Safety Co., Ltd."
+- id: client_kdhsc_desc
+  translation: "Selected for WLU A/S · WPS/485 cable supply (2020), wireless detector battery supply (2021), Pipe Guard (FT-500) delivery (2022)"
+- id: client_inteco_name
+  translation: "Incheon Total Energy Co., Ltd."
+- id: client_inteco_en
+  translation: "Incheon Total Energy (formerly INTECO)"
+- id: client_inteco_desc
+  translation: "Leak detector and SERVER delivery (2023), detector and panel supply (2025)"
+- id: client_npge_name
+  translation: "Naepo Green Energy Co., Ltd."
+- id: client_npge_desc
+  translation: "Wireless heat pipe detector and server delivery (2022), field install and SPM GIS operation"
+- id: client_daeryun_name
+  translation: "Daeryun Power Co., Ltd."
+- id: client_daeryun_desc
+  translation: "Full leak monitoring system inspection (2024)"
+- id: client_withie_name
+  translation: "With Incheon Energy Co., Ltd."
+- id: client_withie_en
+  translation: "With Incheon Energy (formerly Miraeen Incheon Energy)"
+- id: client_withie_desc
+  translation: "Leak detector supply (2023), field installation"
+- id: client_chuncheon_name
+  translation: "Chuncheon Energy Co., Ltd."
+- id: client_chuncheon_desc
+  translation: "District heating electrical construction (2025)"
+- id: client_moorim_name
+  translation: "Moorim Powertech Co., Ltd."
+- id: client_moorim_desc
+  translation: "Small-batch TP GUARD pilot install, SPM GIS operation"
+- id: client_samchully_name
+  translation: "Samchully Co., Ltd."
+- id: client_samchully_desc
+  translation: "District heating / collective energy leak monitoring client"
+- id: client_beco_name
+  translation: "Busan Environmental Corporation"
+- id: client_beco_desc
+  translation: "Collective energy / district heating leak monitoring client"
+- id: client_seoul_name
+  translation: "Seoul Energy Corporation"
+- id: client_seoul_desc
+  translation: "District heating energy-related organization"
+
+# Services dashboard layout
+- id: services_lastmod
+  translation: "Last updated"
+- id: services_audience
+  translation: "This page is designed for both people and agents."
+
+# 404
+- id: not_found_h1
+  translation: "The page you requested was not found."
+- id: not_found_desc
+  translation: "The address may have changed or the page may have been removed. Use the links below to navigate again."
+- id: not_found_home
+  translation: "Go home →"
+- id: not_found_about
+  translation: "About Flow · technical specs →"
+- id: not_found_clients
+  translation: "Key clients · official links →"
+- id: not_found_android
+  translation: "Android app download →"

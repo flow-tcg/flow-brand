@@ -5,6 +5,7 @@
     <meta name="google-site-verification" content="jGcdOT07rvhqsi_WGBcM4TapGl2LkPWbNBA3lQEfqtE" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     {{- $siteBase := strings.TrimRight "/" .Site.BaseURL -}}
+    {{- $isEn := eq .Site.Language.Lang "en" -}}
     {{- $siteTitle := .Site.Title -}}
     {{- $homeTitle := T "home_title" -}}
     {{- $pageTitle := cond .IsHome $homeTitle (printf "%s | %s" (.Title | default (T "not_found_title")) .Site.Params.author) -}}
@@ -40,7 +41,7 @@
     <meta property="og:image" content="{{ $ogImageURL }}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="(주)플로우 — 열수송관 누수 감시장치·열배관 누수감시 시스템 전문 기업" />
+    <meta property="og:image:alt" content="{{ T "og_image_alt" }}" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -54,22 +55,22 @@
     {{- $org := dict
       "@type" "Organization"
       "@id" (printf "%s/#organization" $siteBase)
-      "name" "(주)플로우"
-      "alternateName" (slice "㈜플로우" "Flow Co., Ltd." "FLOW" "EFLOW")
+      "name" (cond $isEn "Flow Co., Ltd." "(주)플로우")
+      "alternateName" (cond $isEn (slice "Flow Co., Ltd." "FLOW" "EFLOW") (slice "㈜플로우" "Flow Co., Ltd." "FLOW" "EFLOW"))
       "url" (printf "%s/" $siteBase)
       "logo" (dict "@type" "ImageObject" "url" $logoURL "width" 633 "height" 183)
       "image" $ogImageURL
       "description" .Site.Params.description
-      "slogan" "기술을 선도하는 기업"
+      "slogan" (cond $isEn "A technology-leading company" "기술을 선도하는 기업")
       "foundingDate" "2019-06-17"
       "email" .Site.Params.contactEmail
       "telephone" .Site.Params.phone
       "faxNumber" .Site.Params.fax
       "address" (dict
         "@type" "PostalAddress"
-        "streetAddress" .Site.Params.address
-        "addressLocality" "안양시"
-        "addressRegion" "경기도"
+        "streetAddress" (cond $isEn "6, Simin-daero, Manan-gu, Anyang-si, Gyeonggi-do" .Site.Params.address)
+        "addressLocality" (cond $isEn "Anyang-si" "안양시")
+        "addressRegion" (cond $isEn "Gyeonggi-do" "경기도")
         "addressCountry" "KR"
       )
       "contactPoint" (dict
@@ -80,19 +81,19 @@
         "areaServed" "KR"
         "availableLanguage" (slice "ko" "en")
       )
-      "founder" (dict "@type" "Person" "name" "한경수" "jobTitle" "대표이사")
-      "areaServed" (dict "@type" "Country" "name" "대한민국")
+      "founder" (dict "@type" "Person" "name" (cond $isEn "Kyungsoo Han" "한경수") "jobTitle" (cond $isEn "CEO" "대표이사"))
+      "areaServed" (dict "@type" "Country" "name" (cond $isEn "South Korea" "대한민국"))
       "knowsAbout" (slice
-        "열수송관"
-        "열수송관 누수 감시장치"
-        "열수송관 누수감시 시스템"
-        "열배관 누수 감시장치"
-        "열배관 누수감시"
-        "무선통신 열수송관 누수 감시장치"
-        "무선열배관감시장치"
+        (cond $isEn "District heating pipe" "열수송관")
+        (cond $isEn "District heating leak detection device" "열수송관 누수 감시장치")
+        (cond $isEn "District heating leak monitoring system" "열수송관 누수감시 시스템")
+        (cond $isEn "Heat pipe leak detection device" "열배관 누수 감시장치")
+        (cond $isEn "Heat pipe leak monitoring" "열배관 누수감시")
+        (cond $isEn "Wireless district heating leak detection device" "무선통신 열수송관 누수 감시장치")
+        (cond $isEn "Wireless heat pipe leak detector" "무선열배관감시장치")
         "WLU"
         "Wireless Leak Detection Unit"
-        "지역난방"
+        (cond $isEn "District heating" "지역난방")
         "District Heating"
         "District Heating Pipeline Leak Detection Device"
         "District Heating Pipeline Leak Monitoring System"
@@ -116,41 +117,41 @@
         "KCMVP"
         "Korea Cryptographic Module Validation Program"
         "EFLOW"
-        "한국지역난방공사"
-        "인천공항에너지"
-        "청라에너지"
-        "GS파워"
-        "휴세스"
-        "지역난방안전"
+        (cond $isEn "Korea District Heating Corporation" "한국지역난방공사")
+        (cond $isEn "Incheon Airport Energy" "인천공항에너지")
+        (cond $isEn "Cheongna Energy" "청라에너지")
+        (cond $isEn "GS Power" "GS파워")
+        (cond $isEn "HUCES" "휴세스")
+        (cond $isEn "Korea District Heating Safety" "지역난방안전")
       )
       "hasCredential" (slice
-        "KCMVP 한국지역난방공사 무선열수송관 누수감시장치 인증 (F202S, F204S)"
-        "ISO9001 품질경영시스템"
-        "ISO14001 환경경영시스템"
-        "MAIN-BIZ 경영혁신형 중소기업"
-        "PMS Level 3 생산성경영체제"
-        "기술평가 T3"
-        "가족친화인증"
-        "직접생산확인"
-        "벤처기업확인"
-        "기업부설연구소 인정"
-        "KC 인증"
-        "IP55 방수방진 시험성적서"
-        "디자인특허 제30-1277427호 (TP GUARD)"
-        "특허 제10-2062488호 (스마트 T/P 누수 자동감지)"
-        "SKT 모뎀 인증"
-        "전자파 적합 인증"
+        (cond $isEn "KCMVP wireless leak detector certification from Korea District Heating Corporation (F202S, F204S)" "KCMVP 한국지역난방공사 무선열수송관 누수감시장치 인증 (F202S, F204S)")
+        (cond $isEn "ISO9001 Quality Management" "ISO9001 품질경영시스템")
+        (cond $isEn "ISO14001 Environmental Management" "ISO14001 환경경영시스템")
+        (cond $isEn "MAIN-BIZ management innovation SME" "MAIN-BIZ 경영혁신형 중소기업")
+        (cond $isEn "PMS Level 3 productivity management" "PMS Level 3 생산성경영체제")
+        (cond $isEn "Technology evaluation T3" "기술평가 T3")
+        (cond $isEn "Family-friendly certification" "가족친화인증")
+        (cond $isEn "Direct production verification" "직접생산확인")
+        (cond $isEn "Venture company certification" "벤처기업확인")
+        (cond $isEn "In-house research center recognition" "기업부설연구소 인정")
+        (cond $isEn "KC certification" "KC 인증")
+        (cond $isEn "IP55 waterproof/dustproof test report" "IP55 방수방진 시험성적서")
+        (cond $isEn "Design patent 30-1277427 (TP GUARD)" "디자인특허 제30-1277427호 (TP GUARD)")
+        (cond $isEn "Patent 10-2062488 (Smart T/P automatic leak detection)" "특허 제10-2062488호 (스마트 T/P 누수 자동감지)")
+        (cond $isEn "SKT modem certification" "SKT 모뎀 인증")
+        (cond $isEn "EMC compliance certification" "전자파 적합 인증")
       )
       "hasOfferCatalog" (dict
         "@type" "OfferCatalog"
-        "name" "열수송관 누수 감시장치 및 누수감시 시스템 라인업"
+        "name" (cond $isEn "District heating leak detection devices and monitoring systems lineup" "열수송관 누수 감시장치 및 누수감시 시스템 라인업")
         "itemListElement" (slice
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SPM GIS" "alternateName" "Smart Pipeline Monitoring GIS" "description" "OpenGIS(Open Geographic Information System) 기반 열수송관·열배관 누수감시 서버 — 컬러코드 주제도, 국토부 SHP 다운로드, 시설물·점검/보수 이력, 통합 현황판, 실시간 SMS 경보, PC·태블릿·Mac·모바일 접속"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU" "alternateName" (slice "Smart Leakdetect Unit" "Smart Leak Detection Unit") "description" "LTE(SKT)·BLE 기반 초경량·장수명 무선통신 열수송관 누수 감시장치 — KCMVP 한국지역난방공사 단독 인증, 750g 경량, 16mA/h 초저전력(4~7개월 작동), 기존 WLU 완벽 호환, MAGNETIC 탈부착, 채널당 12초 이내 측정"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU Panel" "alternateName" "무선측정장치 판넬" "description" "SUS304 1종·IP55 방수방진 지주형 침수방어·조립형 분리 보수 무선측정장치 판넬 — 단결정 태양전지 10~20W, 12V 밀폐형 배터리, 발주사 CI 레이저 각인"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "Pipe Guard" "alternateName" "FT-500" "description" "470g 초경량·타사 대비 50% 콤팩트 사이즈 휴대용 현장측정장치 — 대화면 TFT COLOR LCD, Type-C 충전, 1회 충전 약 300회 측정"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "TP GUARD" "alternateName" (slice "Test Point Panel Cover" "TP COVER") "description" "디자인특허(30-1277427) 및 한국지역난방공사 인증승인 Test Point 판넬 커버 — 주물·SUS TP 시설물 및 보행자 보호, 한국지역난방공사 약 1,000개소 공급"))
-          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "EFLOW" "alternateName" "BLE 기반 TP 측정 IoT 시스템" "description" "현장 FBL 센서와 Android(SmartTP)·iOS 앱, 관리자 서버(Spring Boot·Cloudflare Workers/D1)를 BLE·클라우드로 연결해 온도·절연·누수 위치를 실시간 관리"))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SPM GIS" "alternateName" "Smart Pipeline Monitoring GIS" "description" (cond $isEn "OpenGIS-based district heating leak monitoring server — color-code maps, MOIS SHP download, asset and inspection history, unified dashboard, real-time SMS alerts, PC/tablet/Mac/mobile access" "OpenGIS(Open Geographic Information System) 기반 열수송관·열배관 누수감시 서버 — 컬러코드 주제도, 국토부 SHP 다운로드, 시설물·점검/보수 이력, 통합 현황판, 실시간 SMS 경보, PC·태블릿·Mac·모바일 접속")))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU" "alternateName" (slice "Smart Leakdetect Unit" "Smart Leak Detection Unit") "description" (cond $isEn "LTE(SKT)·BLE ultra-light long-life wireless leak detector — KCMVP sole certification, 750g, 16mA/h ultra-low power (4–7 months), full WLU compatibility, magnetic mount, measurement within 12s per channel" "LTE(SKT)·BLE 기반 초경량·장수명 무선통신 열수송관 누수 감시장치 — KCMVP 한국지역난방공사 단독 인증, 750g 경량, 16mA/h 초저전력(4~7개월 작동), 기존 WLU 완벽 호환, MAGNETIC 탈부착, 채널당 12초 이내 측정")))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "SLU Panel" "alternateName" (cond $isEn "Wireless detector panel" "무선측정장치 판넬") "description" (cond $isEn "SUS304 Grade 1 · IP55 pole-mounted flood-proof modular wireless detector panel — 10–20W monocrystalline solar, 12V sealed battery, client CI laser engraving" "SUS304 1종·IP55 방수방진 지주형 침수방어·조립형 분리 보수 무선측정장치 판넬 — 단결정 태양전지 10~20W, 12V 밀폐형 배터리, 발주사 CI 레이저 각인")))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "Pipe Guard" "alternateName" "FT-500" "description" (cond $isEn "470g ultra-light compact portable field meter — large TFT COLOR LCD, Type-C charging, ~300 measurements per charge" "470g 초경량·타사 대비 50% 콤팩트 사이즈 휴대용 현장측정장치 — 대화면 TFT COLOR LCD, Type-C 충전, 1회 충전 약 300회 측정")))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "TP GUARD" "alternateName" (slice "Test Point Panel Cover" "TP COVER") "description" (cond $isEn "Design-patented (30-1277427) and KDHC-approved Test Point panel cover — protects facilities and pedestrians, supplied to ~1,000 KDHC sites" "디자인특허(30-1277427) 및 한국지역난방공사 인증승인 Test Point 판넬 커버 — 주물·SUS TP 시설물 및 보행자 보호, 한국지역난방공사 약 1,000개소 공급")))
+          (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" "EFLOW" "alternateName" (cond $isEn "BLE-based TP measurement IoT system" "BLE 기반 TP 측정 IoT 시스템") "description" (cond $isEn "Connects field FBL sensors, Android (SmartTP)/iOS apps, and admin server (Spring Boot · Cloudflare Workers/D1) via BLE and cloud for real-time temperature, insulation and leak position management" "현장 FBL 센서와 Android(SmartTP)·iOS 앱, 관리자 서버(Spring Boot·Cloudflare Workers/D1)를 BLE·클라우드로 연결해 온도·절연·누수 위치를 실시간 관리")))
         )
       )
       "sameAs" (slice "https://github.com/flow-tcg/flow-brand")
@@ -160,7 +161,7 @@
       "@type" "WebSite"
       "@id" (printf "%s/#website" $siteBase)
       "url" (printf "%s/" $siteBase)
-      "name" "(주)플로우"
+      "name" (cond $isEn "Flow Co., Ltd." "(주)플로우")
       "alternateName" "Flow Co., Ltd."
       "description" .Site.Params.description
       "inLanguage" $inLang
@@ -186,10 +187,10 @@
         "@type" "FAQPage"
         "@id" (printf "%s/#faq" $siteBase)
         "mainEntity" (slice
-          (dict "@type" "Question" "name" "기존 WLU 감시장치를 (주)플로우 SLU로 교체할 수 있나요?" "acceptedAnswer" (dict "@type" "Answer" "text" "네, SLU(Smart Leakdetect Unit)는 기존 WLU(Wireless Leak Detection Unit) 제품 및 판넬 결선과 완벽 호환되며 SURGE Protector를 내장해 기존 배선을 그대로 사용할 수 있습니다."))
-          (dict "@type" "Question" "name" "(주)플로우의 주요 기술 인증과 납품 고객사는 어디인가요?" "acceptedAnswer" (dict "@type" "Answer" "text" "한국지역난방공사 KCMVP 단독 인증, ISO9001·ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, TP GUARD 디자인특허(30-1277427)를 보유하고 있으며 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워, 휴세스, 지역난방안전, 인천종합에너지, 내포그린에너지, 대륜발전 등에 공급·유지관리하고 있습니다."))
-          (dict "@type" "Question" "name" "SLU와 SPM GIS의 기술적 장점은 무엇인가요?" "acceptedAnswer" (dict "@type" "Answer" "text" "SLU는 750g 초경량·16mA/h 초저전력으로 소형 배터리·태양전지만으로 4~7개월 작동하며, LTE(SKT)·BLE 앱 제어와 채널당 12초 이내 측정을 지원합니다. SPM GIS는 OpenGIS 기반 컬러코드 주제도와 국토부 SHP 변환, PC·태블릿·모바일 무설치 접속을 제공합니다."))
-          (dict "@type" "Question" "name" "TP GUARD는 어떤 제품인가요?" "acceptedAnswer" (dict "@type" "Answer" "text" "TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427, 2024.12.31~2044.11.30)와 한국지역난방공사 인증승인을 받은 스테인리스 Test Point 판넬 커버로, 시설물과 보행자 보호를 위해 한국지역난방공사 약 1,000개소에 공급되었습니다."))
+          (dict "@type" "Question" "name" (cond $isEn "Can legacy WLU detectors be replaced with Flow SLU?" "기존 WLU 감시장치를 (주)플로우 SLU로 교체할 수 있나요?") "acceptedAnswer" (dict "@type" "Answer" "text" (cond $isEn "Yes. SLU is fully compatible with existing WLU products and panel wiring; the built-in SURGE Protector lets you reuse existing wiring." "네, SLU(Smart Leakdetect Unit)는 기존 WLU(Wireless Leak Detection Unit) 제품 및 판넬 결선과 완벽 호환되며 SURGE Protector를 내장해 기존 배선을 그대로 사용할 수 있습니다.")))
+          (dict "@type" "Question" "name" (cond $isEn "What are Flow's key certifications and delivery clients?" "(주)플로우의 주요 기술 인증과 납품 고객사는 어디인가요?") "acceptedAnswer" (dict "@type" "Answer" "text" (cond $isEn "Sole KCMVP certification from Korea District Heating Corporation, ISO9001 · ISO14001, MAIN-BIZ, PMS Level 3, technology evaluation T3, and TP GUARD design patent (30-1277427); supplied and maintained for KDHC, Incheon Airport Energy, Cheongna Energy, GS Power, HUCES, Korea District Heating Safety, and others." "한국지역난방공사 KCMVP 단독 인증, ISO9001·ISO14001, MAIN-BIZ, PMS Level 3, 기술평가 T3, TP GUARD 디자인특허(30-1277427)를 보유하고 있으며 한국지역난방공사, 인천공항에너지, 청라에너지, GS파워, 휴세스, 지역난방안전, 인천종합에너지, 내포그린에너지, 대륜발전 등에 공급·유지관리하고 있습니다.")))
+          (dict "@type" "Question" "name" (cond $isEn "What are the technical strengths of SLU and SPM GIS?" "SLU와 SPM GIS의 기술적 장점은 무엇인가요?") "acceptedAnswer" (dict "@type" "Answer" "text" (cond $isEn "SLU runs 4–7 months on small batteries/solar at 750g and 16mA/h, with LTE (SKT) · BLE app control and measurement within 12 seconds per channel. SPM GIS provides OpenGIS color-code maps, MOIS SHP conversion, and install-free PC/tablet/mobile access." "SLU는 750g 초경량·16mA/h 초저전력으로 소형 배터리·태양전지만으로 4~7개월 작동하며, LTE(SKT)·BLE 앱 제어와 채널당 12초 이내 측정을 지원합니다. SPM GIS는 OpenGIS 기반 컬러코드 주제도와 국토부 SHP 변환, PC·태블릿·모바일 무설치 접속을 제공합니다.")))
+          (dict "@type" "Question" "name" (cond $isEn "What is TP GUARD?" "TP GUARD는 어떤 제품인가요?") "acceptedAnswer" (dict "@type" "Answer" "text" (cond $isEn "TP GUARD (Test Point Panel Cover) is a stainless Test Point panel cover with design patent 30-1277427 (2024.12.31–2044.11.30) and Korea District Heating Corporation certification, supplied to about 1,000 sites to protect facilities and pedestrians." "TP GUARD(Test Point Panel Cover)는 디자인특허(30-1277427, 2024.12.31~2044.11.30)와 한국지역난방공사 인증승인을 받은 스테인리스 Test Point 판넬 커버로, 시설물과 보행자 보호를 위해 한국지역난방공사 약 1,000개소에 공급되었습니다.")))
         )
       -}}
       {{- $graph = $graph | append $faq -}}
@@ -197,7 +198,7 @@
       {{- $crumb := dict
         "@type" "BreadcrumbList"
         "itemListElement" (slice
-          (dict "@type" "ListItem" "position" 1 "name" "홈" "item" (printf "%s/" $siteBase))
+          (dict "@type" "ListItem" "position" 1 "name" (cond $isEn "Home" "홈") "item" (printf "%s/" $siteBase))
           (dict "@type" "ListItem" "position" 2 "name" .Title "item" $canonicalURL)
         )
       -}}
@@ -205,26 +206,26 @@
     {{- end -}}
     {{- if and .File (eq .File.BaseFileName "clients") -}}
       {{- $clientItems := slice
-        (dict "@type" "ListItem" "position" 1 "item" (dict "@type" "Organization" "name" "한국지역난방공사" "alternateName" "Korea District Heating Corporation" "url" "https://www.kdhc.co.kr"))
-        (dict "@type" "ListItem" "position" 2 "item" (dict "@type" "Organization" "name" "인천공항에너지(주)" "alternateName" "Incheon Airport Energy" "url" "https://www.iae.co.kr"))
-        (dict "@type" "ListItem" "position" 3 "item" (dict "@type" "Organization" "name" "청라에너지(주)" "alternateName" "Cheongna Energy" "url" "http://www.e-cheongna.co.kr"))
-        (dict "@type" "ListItem" "position" 4 "item" (dict "@type" "Organization" "name" "GS파워(주)" "alternateName" "GS Power" "url" "https://www.gspower.co.kr"))
-        (dict "@type" "ListItem" "position" 5 "item" (dict "@type" "Organization" "name" "(주)휴세스" "alternateName" "HUCES" "url" "https://www.huces.co.kr"))
-        (dict "@type" "ListItem" "position" 6 "item" (dict "@type" "Organization" "name" "(주)지역난방안전" "alternateName" "Korea District Heating Safety" "url" "https://www.kdhsc.co.kr"))
-        (dict "@type" "ListItem" "position" 7 "item" (dict "@type" "Organization" "name" "인천종합에너지(주)" "alternateName" "Incheon Total Energy" "url" "https://www.e-inteco.co.kr"))
-        (dict "@type" "ListItem" "position" 8 "item" (dict "@type" "Organization" "name" "내포그린에너지(주)" "alternateName" "Naepo Green Energy" "url" "http://www.npge.co.kr"))
-        (dict "@type" "ListItem" "position" 9 "item" (dict "@type" "Organization" "name" "대륜발전(주)" "alternateName" "Daeryun Power" "url" "https://www.daeryunpower.com"))
-        (dict "@type" "ListItem" "position" 10 "item" (dict "@type" "Organization" "name" "위드인천에너지(주)" "alternateName" "With Incheon Energy" "url" "https://www.withie.co.kr"))
-        (dict "@type" "ListItem" "position" 11 "item" (dict "@type" "Organization" "name" "춘천에너지(주)" "alternateName" "Chuncheon Energy" "url" "https://www.ccenergy.co.kr"))
-        (dict "@type" "ListItem" "position" 12 "item" (dict "@type" "Organization" "name" "무림파워텍(주)" "alternateName" "Moorim Powertech" "url" "http://www.moorimpowertech.co.kr"))
-        (dict "@type" "ListItem" "position" 13 "item" (dict "@type" "Organization" "name" "삼천리(주)" "alternateName" "Samchully" "url" "https://www.samchully.co.kr"))
-        (dict "@type" "ListItem" "position" 14 "item" (dict "@type" "Organization" "name" "부산환경공단" "alternateName" "Busan Environmental Corporation" "url" "https://www.beco.or.kr"))
-        (dict "@type" "ListItem" "position" 15 "item" (dict "@type" "Organization" "name" "서울에너지공사" "alternateName" "Seoul Energy Corporation" "url" "https://www.i-se.co.kr"))
+        (dict "@type" "ListItem" "position" 1 "item" (dict "@type" "Organization" "name" (cond $isEn "Korea District Heating Corporation" "한국지역난방공사") "alternateName" "Korea District Heating Corporation" "url" "https://www.kdhc.co.kr"))
+        (dict "@type" "ListItem" "position" 2 "item" (dict "@type" "Organization" "name" (cond $isEn "Incheon Airport Energy Co., Ltd." "인천공항에너지(주)") "alternateName" "Incheon Airport Energy" "url" "https://www.iae.co.kr"))
+        (dict "@type" "ListItem" "position" 3 "item" (dict "@type" "Organization" "name" (cond $isEn "Cheongna Energy Co., Ltd." "청라에너지(주)") "alternateName" "Cheongna Energy" "url" "http://www.e-cheongna.co.kr"))
+        (dict "@type" "ListItem" "position" 4 "item" (dict "@type" "Organization" "name" (cond $isEn "GS Power Co., Ltd." "GS파워(주)") "alternateName" "GS Power" "url" "https://www.gspower.co.kr"))
+        (dict "@type" "ListItem" "position" 5 "item" (dict "@type" "Organization" "name" (cond $isEn "HUCES Co., Ltd." "(주)휴세스") "alternateName" "HUCES" "url" "https://www.huces.co.kr"))
+        (dict "@type" "ListItem" "position" 6 "item" (dict "@type" "Organization" "name" (cond $isEn "Korea District Heating Safety Co., Ltd." "(주)지역난방안전") "alternateName" "Korea District Heating Safety" "url" "https://www.kdhsc.co.kr"))
+        (dict "@type" "ListItem" "position" 7 "item" (dict "@type" "Organization" "name" (cond $isEn "Incheon Total Energy Co., Ltd." "인천종합에너지(주)") "alternateName" "Incheon Total Energy" "url" "https://www.e-inteco.co.kr"))
+        (dict "@type" "ListItem" "position" 8 "item" (dict "@type" "Organization" "name" (cond $isEn "Naepo Green Energy Co., Ltd." "내포그린에너지(주)") "alternateName" "Naepo Green Energy" "url" "http://www.npge.co.kr"))
+        (dict "@type" "ListItem" "position" 9 "item" (dict "@type" "Organization" "name" (cond $isEn "Daeryun Power Co., Ltd." "대륜발전(주)") "alternateName" "Daeryun Power" "url" "https://www.daeryunpower.com"))
+        (dict "@type" "ListItem" "position" 10 "item" (dict "@type" "Organization" "name" (cond $isEn "With Incheon Energy Co., Ltd." "위드인천에너지(주)") "alternateName" "With Incheon Energy" "url" "https://www.withie.co.kr"))
+        (dict "@type" "ListItem" "position" 11 "item" (dict "@type" "Organization" "name" (cond $isEn "Chuncheon Energy Co., Ltd." "춘천에너지(주)") "alternateName" "Chuncheon Energy" "url" "https://www.ccenergy.co.kr"))
+        (dict "@type" "ListItem" "position" 12 "item" (dict "@type" "Organization" "name" (cond $isEn "Moorim Powertech Co., Ltd." "무림파워텍(주)") "alternateName" "Moorim Powertech" "url" "http://www.moorimpowertech.co.kr"))
+        (dict "@type" "ListItem" "position" 13 "item" (dict "@type" "Organization" "name" (cond $isEn "Samchully Co., Ltd." "삼천리(주)") "alternateName" "Samchully" "url" "https://www.samchully.co.kr"))
+        (dict "@type" "ListItem" "position" 14 "item" (dict "@type" "Organization" "name" (cond $isEn "Busan Environmental Corporation" "부산환경공단") "alternateName" "Busan Environmental Corporation" "url" "https://www.beco.or.kr"))
+        (dict "@type" "ListItem" "position" 15 "item" (dict "@type" "Organization" "name" (cond $isEn "Seoul Energy Corporation" "서울에너지공사") "alternateName" "Seoul Energy Corporation" "url" "https://www.i-se.co.kr"))
       -}}
       {{- $clientList := dict
         "@type" "ItemList"
         "@id" (printf "%s/clients/#client-list" $siteBase)
-        "name" "(주)플로우 주요 고객사 및 공식 홈페이지"
+        "name" (cond $isEn "Flow Co., Ltd. key clients and official websites" "(주)플로우 주요 고객사 및 공식 홈페이지")
         "numberOfItems" 15
         "itemListElement" $clientItems
       -}}

@@ -1,3 +1,12 @@
+## 2026-12-29 — [다국어 2/3] 주요 페이지 영어 번역 (#15)
+
+- **요청**: 이메일 접수 `req-20261229-183108-c3afd0` — flow-brand 주요 페이지(메인·소개·고객사·서비스 현황) 영문 번역 및 레이아웃 i18n 추출. 범위: `content/_index`·`about`·`clients`·`services-dashboard` (android·system-structure는 #16).
+- **콘텐츠 번역**: `content/_index.en.md`·`about.en.md`·`clients.en.md`·`services-dashboard.en.md` 신규 — SEO 프론트매터(title/description/keywords)와 본문 전문 영문화. 내부 링크는 `/en/...` 경로. 회사명·제품명 영문 표기 통일(Flow Co., Ltd., Korea District Heating Corporation 등), 기술 용어는 업계 표준 영문.
+- **i18n 추출**: `i18n/ko.yaml`·`en.yaml`을 각 165 키로 확장 — 홈 히어로/제품/기술 장점/고객사/FAQ/운영 지도, 소개·고객사·서비스 현황·404 레이아웃 하드코딩 문구를 `T` 키로 분리하고 en 번역 추가. `layouts/_default/index.html`·`layouts/page/{about,clients,services-dashboard}.html`·`layouts/404.html` 갱신, 내부 링크는 `page-url.html` 폴백 적용.
+- **JSON-LD·메타 언어화**: `baseof.html`에 `$isEn` 조건 — Organization name/slogan/address/founder, knowsAbout·hasCredential, OfferCatalog 설명, FAQ 4문항, Breadcrumb, clients ItemList, WebSite name을 언어별 출력. `og:image:alt`는 i18n 키로 교체.
+- **검증**: `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(경고 0, KO 16·EN 10) · 로컬 서빙 `/en/`·`/en/about/`·`/en/clients/`·`/en/services-dashboard/`·`/en/404.html` 전부 200·`lang=en`·GSC 메타 유지 · 주요 `/en/` HTML·markdown 비-라벨 한글 0건(전환기 `한국어` 라벨만 의도적 유지) · ko 페이지 국문 회귀 없음 · sitemap index에 `/en/` URL 포함.
+- **push**: 본 커밋 push 시 Cloudflare Pages 자동 배포 대상 — 라이브 `/en/` 반영은 push 후 별도 확인(#16 최종 검증에서 라이브 URL 확인 예정).
+
 ## 2026-12-29 — [다국어 1/3] 영어(en) 언어 설정 추가 (#14)
 
 - **요청**: 이메일 접수 `req-20261229-165441-aee3b9` — flow-brand에 국문+영문 2개 언어 기반 구축 (본문 번역은 #15·#16에서 처리).

@@ -3,13 +3,13 @@
   <header>
     <h1>{{ .Title }}</h1>
     <p>{{ .Description }}</p>
-    <p>최종 업데이트: {{ .Lastmod.Format "2006-01-02" }}</p>
+    <p>{{ T "services_lastmod" }}: {{ .Lastmod.Format "2006-01-02" }}</p>
   </header>
 
   {{ .Content }}
 
   <footer>
-    <p>이 페이지는 사람과 agents 모두가 읽을 수 있도록 설계되었습니다.</p>
+    <p>{{ T "services_audience" }}</p>
   </footer>
 </div>
 {{ end }}
