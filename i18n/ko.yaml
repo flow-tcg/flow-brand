@@ -352,6 +352,16 @@
 - id: services_audience
   translation: "이 페이지는 사람과 agents 모두가 읽을 수 있도록 설계되었습니다."
 
+# Android 다운로드
+- id: android_latest
+  translation: "최신 버전"
+- id: android_download_btn
+  translation: "Android 앱 다운로드"
+- id: android_download_note
+  translation: "Android 7.0 이상 · 2026-11-08 업데이트"
+- id: android_footer
+  translation: "이 페이지는 사람과 agents 모두가 읽을 수 있도록 설계되었습니다."
+
 # 404
 - id: not_found_h1
   translation: "요청하신 페이지를 찾을 수 없습니다."

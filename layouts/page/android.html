@@ -6,19 +6,19 @@
   </header>
 
   <section class="download-hero">
-    <div class="version-label">최신 버전</div>
+    <div class="version-label">{{ T "android_latest" }}</div>
     <div class="version-number">1.1.9</div>
     <a href="/download/flow-android.apk" class="download-btn" download>
-      <span class="btn-label">Android 앱 다운로드</span>
+      <span class="btn-label">{{ T "android_download_btn" }}</span>
       <span class="btn-meta">APK · 7.1 MB</span>
     </a>
-    <p class="download-note">Android 7.0 이상 · 2026-11-08 업데이트</p>
+    <p class="download-note">{{ T "android_download_note" }}</p>
   </section>
 
   {{ .Content }}
 
   <footer>
-    <p>이 페이지는 사람과 agents 모두가 읽을 수 있도록 설계되었습니다.</p>
+    <p>{{ T "android_footer" }}</p>
   </footer>
 </div>
 {{ end }}
