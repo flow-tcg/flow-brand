@@ -1,3 +1,11 @@
+## 2026-12-31 — [다국어 3/3 재요청] 최종 재검증 및 배포 재시도 (#16 · plans #442)
+
+- **요청**: 이메일 접수 `req-20261231-191322-986e52` — 직전 재요청(`req-20261231-172739-c09832`)이 stalled로 종료(중단 기록 plans #442)된 뒤 재요청. 기존 진행분(`261e3de`까지 push)을 이어받아 잔여 작업만 처리 — 처음부터 재작업하지 않음.
+- **상태 확인**: `git fetch` 후 `origin/main` = `261e3de` 클린. 번역 6페이지(`_index`·about·clients·services-dashboard·android·system-structure `.en.md`)·i18n·llms.txt `## English` 섹션 모두 이미 push 완료. 이슈 #16은 open, 라이브 `https://e-flow.co.kr/en/`은 404(구버전 2026-12-24 배포본) 유지.
+- **재검증(전부 통과)**: `hugo --cleanDestinationDir --panicOnWarning --minify` **EXIT 0**(경고 0, KO 16 · EN 14) · 로컬 서빙 14경로(ko 7 + en 7) **전부 HTTP 200** · `/en/` 7개 HTML **비-라벨 한글 0건**(전환기 `한국어` 라벨만 의도적 유지) · hreflang ko-KR/en-US + 홈 x-default · `google-site-verification` 메타 양쪽 유지 · 루트 `sitemap.xml` = sitemap index → `/ko/sitemap.xml`(6 URL)·`/en/sitemap.xml`(6 URL) · `llms.txt` `## English` + `/en/sitemap.xml` 링크 확인.
+- **배포 재시도(미완 — 소유자 로그인 필요)**: ① 저장 OAuth refresh_token 갱신 → `400 invalid_grant`(refresh 토큰 폐기 확인, client_id `cbca97e7-…`로 재시도 동일). ② `cf auth login --device` 재실행 → VM GUI(Hyprland + wayvnc)와 Chrome을 이용해 `/oauth2/device/verify`에 코드 입력·Continue까지 성공. ③ **dash.cloudflare.com 세션 만료로 로그인 페이지에서 차단** — 이메일/비밀번호는 소유자 몫이라 입력하지 않고 `omarchy agent computer ask`로 소유자에게 로그인·승인 요청(대기 중). ④ 미승인이라 direct upload 배포(애셋 업로드 → `cf pages deployments create`) 못 함 → **라이브 `/en/` 여전히 404**.
+- **조치**: 이슈 #16에 검증 결과·배포 차단 사유 코멘트 후 **open 유지**(완료 조건 "라이브 URL 검증" 미충족). plans #442에는 stalled 원인 해소·재검증 결과를 코멘트.
+
 ## 2026-12-31 — [다국어 3/3] 나머지 페이지 영문 번역·최종 검증·배포 시도 (#16)
 
 - **요청**: 이메일 접수 `req-20261231-155659-1b9f6b` — 남은 페이지(en) 번역, llms.txt·sitemap·hreflang 최종 확인, 빌드·push·배포·라이브 검증. 아이템 단위 커밋·push 지시.
