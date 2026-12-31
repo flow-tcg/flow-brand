@@ -1,3 +1,12 @@
+## 2026-12-31 — [다국어 3/3 최종 재요청] 라이브 배포 완료 및 최종 검증 (#16)
+
+- **요청**: 이메일 접수 `req-20261231-224629-bf916f` — 소유자 Cloudflare 연결 완료 후 이슈 #16 검수·발행. 기존 진행분(번역·push 완료) 이어받아 잔여 작업 처리.
+- **상태 확인**: `git fetch`/`pull` 후 `origin/main` = `a5a1bca` 클린(미커밋 잔여 없음). 번역 6페이지 `.en.md`·i18n·llms.txt en 섹션 모두 push 완료. open 이슈는 #16 단일.
+- **배포 차단 원인 해소**: 프로젝트가 `flow` → **`flow-brand`로 개명되고 GitHub 연동**(flow-tcg/brand-home → flow-brand 리포 rename 연동, production branch `main`)된 것을 확인 — push 시 자동 빌드가 붙지만 **빌드 실패** 중이었다. 원인: 빌드 이미지 기본 Hugo **0.147.7**은 `.Language.Locale`(0.158+ 문법)을 지원하지 않음(`baseof.html:23` 실행 오류). `cf pages edit`으로 프로젝트 production 환경변수 **`HUGO_VERSION=0.172.2`** 설정(값 shape는 `{"value":…,"type":…}` 객체 형태여야 API 400 없이 저장됨) → 실패 배포 `f3569527` retry → **hugo extended_0.172.2 설치·빌드·배포 성공**(25 files, deployment `2db22480`).
+- **검증(전부 통과)**: 로컬 `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(KO 16·EN 14) + 로컬 14경로 200. **라이브 `https://e-flow.co.kr`**: `/`·`/about/`·`/clients/`·`/services-dashboard/`·`/android/`·`/system-structure/`·`/404.html` + `/en/` 동일 7경로 **전부 HTTP 200** · `/en/` 전 페이지 `lang=en`·**비-라벨 한글 0건**(전환기 `한국어` 라벨만 의도적) · ko 페이지 국문 유지 · hreflang ko-KR/en-US + `google-site-verification` 메타 전 페이지 · 루트 `sitemap.xml` = sitemap index(`/ko/`+`/en/` 각 6 URL) · `llms.txt` `## English` + `/en/sitemap.xml` 링크 확인.
+- **README**: 배포 절차 서술을 현행화(프로젝트 `flow-brand` GitHub 연동 자동 배포 + `HUGO_VERSION=0.172.2` 필수, 수동 retry 방법).
+- **GSC**: 루트 `sitemap.xml`이 sitemap index로 전환됨 → 동일 URL `https://e-flow.co.kr/sitemap.xml` **재제출 권장**. 이 VM에 `plans/gsc/gsc_tool.py`·`token.json` 부재로 이번에는 재제출 못 함 — 별도 수행 필요.
+
 ## 2026-12-31 — [다국어 3/3 재요청] 최종 재검증 및 배포 재시도 (#16 · plans #442)
 
 - **요청**: 이메일 접수 `req-20261231-191322-986e52` — 직전 재요청(`req-20261231-172739-c09832`)이 stalled로 종료(중단 기록 plans #442)된 뒤 재요청. 기존 진행분(`261e3de`까지 push)을 이어받아 잔여 작업만 처리 — 처음부터 재작업하지 않음.
