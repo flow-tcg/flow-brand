@@ -2,7 +2,7 @@
 
 (주)플로우의 브랜드 홈페이지. Hugo 기반 정적 사이트로, 회사 소개·서비스 현황·시스템 구조·Android 앱 다운로드를 제공한다.
 
-- **라이브**: https://e-flow.co.kr (Cloudflare Pages 프로젝트 `flow`)
+- **라이브**: https://e-flow.co.kr (Cloudflare Pages 프로젝트 `flow-brand`)
 - **GitHub**: https://github.com/flow-tcg/flow-brand
 - **디자인**: jydh(facwa 스타일) 벤치마크 — 모노크롬(#111) + 헤어라인(rgba(0,0,0,.12)) + 화이트 서피스 + 다크 푸터, Noto Sans KR
 
@@ -39,11 +39,11 @@ rm -rf public && hugo --cleanDestinationDir --minify
 
 ## 배포
 
-Cloudflare Pages 프로젝트 `flow`는 **direct upload 방식**(git 미연동)이라 push만으로는 배포되지 않는다.
+Cloudflare Pages 프로젝트 `flow-brand`(flow-3rx.pages.dev)는 **GitHub 연동**(flow-tcg/flow-brand, production branch `main`)이다 — `main` push 시 자동 빌드·배포된다.
 
-1. 클린 빌드: `rm -rf public && hugo --cleanDestinationDir --minify`
-2. Direct Upload: Pages 애셋 업로드 API로 `public/` 파일을 올린 뒤 `cf pages deployments create flow --manifest <JSON>`으로 production 배포 (`cf pages deploy`는 legacy 미지원 — wrangler 또는 REST API 사용)
-3. 라이브 검증: 상태코드 + **제목·본문 내용**으로 판정 (미존재 경로는 404가 정상)
+- 빌드 명령 `hugo --minify`, 산출 `public/`. 프로젝트 production 환경변수 **`HUGO_VERSION=0.172.2` 필수** — 템플릿이 Hugo 0.158+ 문법(`.Language.Locale`)을 쓰므로 기본 0.147.x로는 빌드가 실패한다.
+- 수동 재배포: `cf pages deployments create flow-brand --branch main`(또는 실패 배포 `cf pages deployments retry <id> --project-name flow-brand`).
+- 라이브 검증: 상태코드 + **제목·본문 내용**으로 판정 (미존재 경로는 404가 정상)
 
 빌드 환경 주의: Hugo 0.128+에서 `paginate` 설정 키가 제거됐다 — `config/_default/config.yml`은 `pagination.pagerSize`를 사용한다.
 
