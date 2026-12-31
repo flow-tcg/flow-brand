@@ -1,3 +1,14 @@
+## 2026-12-31 — [다국어 3/3] 나머지 페이지 영문 번역·최종 검증·배포 시도 (#16)
+
+- **요청**: 이메일 접수 `req-20261231-155659-1b9f6b` — 남은 페이지(en) 번역, llms.txt·sitemap·hreflang 최종 확인, 빌드·push·배포·라이브 검증. 아이템 단위 커밋·push 지시.
+- **번역**: `content/android.en.md`(신규)·`content/system-structure.en.md`(신규, 427행 전문 영문화 — 아키텍처 다이어그램·표·API 계약 포함). 내부 링크는 `/en/...` 경로. 제외 페이지 없음(전 페이지 en 번역 완료).
+- **레이아웃 i18n**: `layouts/page/android.html` 하드코딩 한국어 4문구를 `T` 키(`android_latest`·`android_download_btn`·`android_download_note`·`android_footer`)로 분리, `i18n/ko.yaml`·`en.yaml` 동일 id로 추가.
+- **llms.txt**: `## English` 섹션 신규 — 회사 요약 + `/en/` 6개 페이지 링크, Machine-readable에 `/en/sitemap.xml` 추가.
+- **검증**: `hugo --cleanDestinationDir --panicOnWarning --minify` **EXIT 0**(경고 0, KO 16·EN 14) · 로컬 서빙 `/`·`/en/`·`/about/`·`/en/about/`·`/clients/`·`/en/clients/`·`/services-dashboard/`·`/en/services-dashboard/`·`/android/`·`/en/android/`·`/system-structure/`·`/en/system-structure/`·`404`·`/en/404.html` **14경로 전부 200** · `/en/` 전 페이지 `lang=en`·**비-라벨 한글 0건**(전환기 `한국어` 라벨만 의도적 유지) · hreflang ko-KR/en-US(홈 x-default)쌍 정상 · `google-site-verification` 메타 전 페이지 유지 · ko 페이지 국문 회귀 없음 · sitemap index → `/ko/sitemap.xml`(6 URL)·`/en/sitemap.xml`(6 URL) 확인.
+- **push**: `1ccce95`(android)·`dd38745`(system-structure)·`84e4f57`(llms.txt) → `origin/main` 완료.
+- **배포 차단(미해결)**: README상 배포는 CF Pages 프로젝트 `flow` direct upload 방식(push로 배포 안됨). `cf` CLI 저장 OAuth 토큰 갱신이 `https://dash.cloudflare.com/oauth2/token` **400**으로 실패(무효·만료) → `cf auth login` device flow는 dash.cloudflare.com `/oauth2/device/verify` 코드 승인 필요하나 이 VM에 GUI(Hyprland) 없어 승인 불가. **라이브 `e-flow.co.kr/en/`은 여전히 404**(라이브 빌드는 #13, 2026-12-24 시점). 이슈 #16은 라이브 검증 미충족으로 open 유지.
+- **GSC**: 배포 후 루트 `sitemap.xml`이 sitemap index(`/ko/sitemap.xml`+`/en/sitemap.xml`)로 전환 — 동일 URL(`https://e-flow.co.kr/sitemap.xml`) 재제출로 갱신 인덱스 인식 권장. 이 VM에 `plans/gsc/gsc_tool.py` 없어 재제출은 배포 완료 후 별도 수행 필요.
+
 ## 2026-12-29 — [다국어 2/3] 주요 페이지 영어 번역 (#15)
 
 - **요청**: 이메일 접수 `req-20261229-183108-c3afd0` — flow-brand 주요 페이지(메인·소개·고객사·서비스 현황) 영문 번역 및 레이아웃 i18n 추출. 범위: `content/_index`·`about`·`clients`·`services-dashboard` (android·system-structure는 #16).
