@@ -61,9 +61,23 @@
 
 열수송관(District Heating Pipeline / Heat Transport Pipe), 열수송관 누수 감시장치(District Heating Pipeline Leak Detection Device), 열수송관 누수감시 시스템(District Heating Pipeline Leak Monitoring System), 열배관 누수 감시장치(Heat Pipe Leak Detection Device), 열배관 누수감시(Heat Pipe Leak Monitoring), 무선통신 열수송관 누수 감시장치(Wireless District Heating Pipeline Leak Detection Device), 무선열배관감시장치(Wireless Heat Pipe Leak Detection Device), WLU(Wireless Leak Detection Unit), 지역난방(District Heating), SPM GIS(Smart Pipeline Monitoring GIS), SLU(Smart Leakdetect Unit / Smart Leak Detection Unit), Pipe Guard, FT-500, TP GUARD(Test Point Panel Cover), OpenGIS(Open Geographic Information System), LTE(Long Term Evolution), BLE(Bluetooth Low Energy), KCMVP(Korea Cryptographic Module Validation Program), EFLOW.
 
+## English
+
+Flow Co., Ltd. (`㈜플로우`) is a district heating leak detection specialist — development, production, delivery, installation and A/S in one stop for wireless district heating leak detection devices (SLU, fully WLU-compatible), heat pipe leak detectors, the SPM GIS leak monitoring server, Pipe Guard FT-500, TP GUARD and the EFLOW BLE-based TP measurement IoT system. KCMVP certified (sole KDHC certification F202S·F204S), ISO9001, ISO14001.
+
+English pages (`/en/`):
+
+- [Home (English)](https://e-flow.co.kr/en/): product lineup, technical advantages, key clients, FAQ, operations map
+- [About (English)](https://e-flow.co.kr/en/about/): company identity, technical advantages vs. competitors, FLOW History (2019–2025), 6 product lines, tech stack, certifications
+- [Key Clients (English)](https://e-flow.co.kr/en/clients/): official website links and delivery · maintenance · certification records
+- [System Architecture (English)](https://e-flow.co.kr/en/system-structure/): BLE-based EFLOW·SPM GIS·SLU architecture, measurement items, app/server integration
+- [Services Dashboard (English)](https://e-flow.co.kr/en/services-dashboard/): service hierarchy and operational status
+- [Android App (English)](https://e-flow.co.kr/en/android/): EFLOW SmartTP Android app (v1.1.9, APK) download and installation guide
+
 ## Machine-readable
 
-- [sitemap.xml](https://e-flow.co.kr/sitemap.xml): 사이트맵
+- [sitemap.xml](https://e-flow.co.kr/sitemap.xml): 사이트맵 (ko)
+- [/en/sitemap.xml](https://e-flow.co.kr/en/sitemap.xml): sitemap (en)
 - [robots.txt](https://e-flow.co.kr/robots.txt): 크롤링 정책 (AI 봇 19종 Allow + Content-Signal)
 - [/.well-known/api-catalog](https://e-flow.co.kr/.well-known/api-catalog): 머신리더블 리소스 카탈로그 (RFC 9727 linkset)
 - [/auth.md](https://e-flow.co.kr/auth.md): 에이전트 등록·접근 안내 (익명 공개 접근)
