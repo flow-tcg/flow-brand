@@ -1,17 +1,17 @@
-## 2027-01-02 00:52 KST — 언어 전환 버튼 헤더 최상단 오른쪽 이동 (#17 · 로컬 구현·검증 완료, 배포 전 확인 대기)
+## 2027-01-02 00:57 KST — 언어 전환 버튼 헤더 최상단 오른쪽 이동 (#17 · 배포·라이브 검증 완료)
 
+- **작업 시간**: 약 11분 (`2027-01-02 00:45 KST 착수 ~ 00:56 KST 라이브 검증 완료` — 분석·구현·로컬 검증 약 8분, `main` 반영·자동 배포·라이브 검증 약 3분)
 - **요청**: https://github.com/flow-tcg/flow-brand/issues/17 — `e-flow.co.kr` 한국어/영어 전환 버튼을 상단 헤더 영역 맨 오른쪽에 배치하고, 그다음 레이어에 로고 영역을 두며 ko/en 양쪽 및 모바일 겹침 없이 확인.
-- **브랜치 / 위치**: `/Users/woonjjang/tcg/archivej/flow-brand` · `agent/issue-17-lang-switch-header` (최신 `main` `a1c0bb6` 기준 클론·분기).
+- **브랜치 / 커밋 / 배포**: `/Users/woonjjang/tcg/archivej/flow-brand` 클론 후 `agent/issue-17-lang-switch-header`에서 구현(`1efaad7`) → 소유자 승인 후 `main` fast-forward 병합·`origin/main` push(`1efaad7adc9d3c6b14a694a526968f5dabe1b651`, 원격 SHA 일치 확인) → Cloudflare Pages(`flow-brand`) 자동 배포 `success`(`c54c4821-4b57-4024-8672-7ada0560aa4f`).
 - **변경 (`layouts/_default/baseof.html`)**:
-  - `.site-nav` 내부에 있던 `.lang-switch`를 헤더 최상단 스트립(`.site-header-top`) 내부 `.site-header-top-right`의 맨 오른쪽으로 이동(다음 레이어 `.site-nav`에는 로고·내비게이션 링크·CTA만 유지).
+  - `.site-nav` 내부에 있던 `.lang-switch`를 헤더 최상단 스트립(`.site-header-top`) 내부 `.site-header-top-right`의 맨 오른쪽으로 이동하고, 그다음 레이어(`.site-nav`)에 로고·내비게이션 링크·CTA만 유지.
   - `.site-header-top`의 `text-transform: uppercase`·`letter-spacing`이 언어 버튼에 상속되지 않도록 `.lang-switch` 스타일을 분리하고, `<= 860px` 및 `<= 640px`에서 `.header-tagline`만 숨겨 모바일(320~500px)에서 문구·버튼 겹침 및 가로 넘침이 없도록 반응형 정비(기존 `<= 640px`의 `.site-header-top span:last-child { display: none; }` 규칙 제거).
-  - 모든 ko/en 페이지가 공유하는 `layouts/_default/baseof.html`에 적용되어 전 페이지 일관 반영(`google-site-verification` 메타·다국어 폴백 로직 유지).
-- **로컬 검증**:
-  - `rm -rf public && hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0 (경고 0, KO 16 / EN 14).
-  - 로컬 HTTP 전 14경로(ko 7 + en 7) 200, 음수 경로 `/nonexistent-xyz/` 404, 전 페이지 `google-site-verification` 메타 유지.
-  - Chrome CDP 실측: ko·en × 8개 뷰포트(`320·375·390·414·500·768·900·1280px`) 전수 PASS(`lang-switch`가 `.site-header-top` 최우측, `.site-nav` 미포함, 로고 영역 상단 배치, 요소 겹침 0건, 가로 넘침 0건).
-  - 실제 마우스 클릭 이동 검증 7건 통과(`/↔/en/`, `/about/↔/en/about/`, `/clients/→/en/clients/`, `/en/android/→/android/`, `/404.html→/en/404.html`) 및 데스크톱·모바일 스크린샷 육안 검수 완료.
-- **다음 상태**: 로컬 브랜치 커밋 완료. 원격 push·PR/`main` 반영·Cloudflare 배포 및 라이브(`https://e-flow.co.kr/`, `https://e-flow.co.kr/en/`) 검증·이슈 #17 코멘트/close는 소유자 확인 후 진행.
+  - 모든 ko/en 페이지가 공유하는 `layouts/_default/baseof.html`에 적용(`google-site-verification` 메타·다국어 폴백 로직 유지).
+- **로컬·라이브 검증 (전부 통과)**:
+  - 로컬: `hugo --cleanDestinationDir --panicOnWarning --minify` EXIT 0(경고 0, KO 16 / EN 14), 14경로 200·`/nonexistent-xyz/` 404.
+  - 라이브 HTTP·본문 검증: `https://e-flow.co.kr/` 및 `/en/` 포함 9개 공개 경로 전부 HTTP 200 + 제목·헤더 DOM 순서(`site-header-top > lang-switch` → `site-nav`)·`aria-current`·`google-site-verification` 유지 확인, 음수 경로 `https://e-flow.co.kr/nonexistent-xyz/`(`404 Page not found | (주)플로우`) 및 `/en/nonexistent-xyz/`(`404 Page not found | Flow Co., Ltd.`) HTTP 404 확인.
+  - 라이브 Chrome CDP 실측: `https://e-flow.co.kr/`·`https://e-flow.co.kr/en/` × 7개 뷰포트(`320·375·390·500·768·900·1280px`) 전수 PASS(`.lang-switch`가 헤더 최상단 우측, `.site-nav` 미포함, 로고 영역 상단 위치, 겹침 0건, 가로 넘침 0건) 및 실제 클릭 이동 4건 통과(`/↔/en/`, `/about/→/en/about/`, `/en/clients/→/clients/`), 라이브 스크린샷 5장 육안 검수 완료.
+- **후속**: 이슈 #17 검증 표·작업 시간 코멘트 등록 후 close 완료.
 
 ## 2026-12-31 — [다국어 3/3 최종 재요청] 라이브 배포 완료 및 최종 검증 (#16)
 
