@@ -297,7 +297,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.5rem 0;
+        gap: 0.75rem;
+        padding: 0.45rem 0;
         color: var(--subtle);
         font-size: 0.7rem;
         font-weight: 700;
@@ -311,6 +312,19 @@
         width: 100vw;
         bottom: 0;
         border-bottom: 1px solid var(--line);
+      }
+      .site-header-top-right {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+      .header-kicker {
+        min-width: 0;
+      }
+      .header-tagline {
+        white-space: nowrap;
       }
       .site-nav {
         max-width: var(--container);
@@ -355,18 +369,23 @@
         display: inline-flex;
         align-items: center;
         gap: 0.15rem;
-        margin-left: 0.5rem;
         flex-shrink: 0;
+        text-transform: none;
+        letter-spacing: 0;
+        line-height: 1;
       }
       .lang-switch a {
-        border: 0;
-        color: var(--subtle);
-        font-size: 0.78rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        color: var(--ink-secondary);
+        font-size: 0.76rem;
         font-weight: 700;
-        letter-spacing: 0.06em;
-        padding: 0.42rem 0.6rem;
+        letter-spacing: 0;
+        padding: 0.28rem 0.58rem;
         border-radius: 999px;
-        line-height: 1.35;
+        line-height: 1.25;
         white-space: nowrap;
       }
       .lang-switch a:hover { background: var(--surface-pri-soft); color: var(--ink); }
@@ -681,6 +700,9 @@
       .footer-bottom a:hover { color: var(--surface); }
 
       /* ---------- Responsive ---------- */
+      @media (max-width: 860px) {
+        .header-tagline { display: none; }
+      }
       @media (max-width: 900px) {
         .site-nav { min-height: 70px; gap: 0.75rem; padding: 0.85rem 0; }
         .site-nav-links { gap: 0.1rem; }
@@ -692,14 +714,16 @@
       }
       @media (max-width: 640px) {
         :root { --page-gutter: 1.25rem; }
-        .site-header-top { font-size: 0.6rem; }
-        .site-header-top span:last-child { display: none; }
+        .site-header-top { font-size: 0.57rem; letter-spacing: 0.04em; gap: 0.5rem; padding: 0.42rem 0; }
+        .header-kicker { line-height: 1.3; word-break: keep-all; }
+        .header-tagline { display: none; }
+        .site-header-top-right { gap: 0; margin-left: auto; }
+        .lang-switch a { font-size: 0.72rem; padding: 0.22rem 0.48rem; }
         .site-nav { gap: 0.5rem; min-height: 0; padding: 0.75rem 0 0; }
         .brand-logo { height: 22px; }
-        .lang-switch { margin-left: auto; }
-        .header-cta { margin-left: 0.35rem; padding: 0.5rem 0.95rem; font-size: 0.78rem; }
+        .header-cta { margin-left: auto; padding: 0.48rem 0.9rem; font-size: 0.78rem; }
         .site-nav-links {
-          order: 3;
+          order: 2;
           width: 100%;
           margin-left: 0;
           gap: 0.1rem;
@@ -737,8 +761,21 @@
   <body>
     <header class="site-header">
       <div class="site-header-top">
-        <span>{{ T "header_kicker" }}</span>
-        <span>{{ T "header_tagline" }}</span>
+        <span class="header-kicker">{{ T "header_kicker" }}</span>
+        <div class="site-header-top-right">
+          <span class="header-tagline">{{ T "header_tagline" }}</span>
+          {{- /* 언어 전환기: 헤더 최상단 오른쪽 배치 (#17), 현재 페이지 번역본 우선·없으면 해당 언어 홈 폴백 (#14) */}}
+          <span class="lang-switch" aria-label="{{ T "lang_switch_aria" }}">
+            {{- $switchPage := . -}}
+            {{- range hugo.Sites }}
+            {{- $lang := .Language.Lang }}
+            {{- $href := "" }}
+            {{- range $switchPage.AllTranslations }}{{ if eq .Lang $lang }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+            {{- if not $href }}{{ $href = .Home.RelPermalink }}{{ end }}
+            <a href="{{ $href }}" hreflang="{{ $lang }}"{{ if eq $lang $switchPage.Site.Language.Lang }} aria-current="true"{{ end }}>{{ if eq $lang "ko" }}{{ T "lang_label_ko" }}{{ else }}{{ T "lang_label_en" }}{{ end }}</a>
+            {{- end }}
+          </span>
+        </div>
       </div>
       <nav class="site-nav" aria-label="{{ T "nav_aria" }}">
         <a class="brand-mark" href="{{ "/" | relLangURL }}" aria-label="{{ T "brand_home_label" }}">
@@ -750,17 +787,6 @@
           <a href="{{ partial "page-url.html" (dict "path" "/clients" "ctx" .) }}">{{ T "nav_clients" }}</a>
           <a href="{{ partial "page-url.html" (dict "path" "/android" "ctx" .) }}">{{ T "nav_android" }}</a>
         </div>
-        {{- /* 언어 전환기: 현재 페이지의 번역본으로 이동, 번역본 없으면 해당 언어 홈으로 폴백 (#14) */}}
-        <span class="lang-switch" aria-label="{{ T "lang_switch_aria" }}">
-          {{- $switchPage := . -}}
-          {{- range hugo.Sites }}
-          {{- $lang := .Language.Lang }}
-          {{- $href := "" }}
-          {{- range $switchPage.AllTranslations }}{{ if eq .Lang $lang }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
-          {{- if not $href }}{{ $href = .Home.RelPermalink }}{{ end }}
-          <a href="{{ $href }}" hreflang="{{ $lang }}"{{ if eq $lang $switchPage.Site.Language.Lang }} aria-current="true"{{ end }}>{{ if eq $lang "ko" }}{{ T "lang_label_ko" }}{{ else }}{{ T "lang_label_en" }}{{ end }}</a>
-          {{- end }}
-        </span>
         <a class="header-cta" href="{{ partial "page-url.html" (dict "path" "/about" "ctx" .) }}">{{ T "header_cta" }} <span>↗</span></a>
       </nav>
     </header>
